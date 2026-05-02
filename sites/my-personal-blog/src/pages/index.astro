@@ -4,10 +4,12 @@ import HeroSection from '../components/Hero/HeroSection.astro';
 import PostCard from '../components/Blog/PostCard.astro';
 import SectionHeading from '../components/Section/SectionHeading.astro';
 import { getAllBlogPosts } from '../lib/blog/posts';
+import { localizedPath, uiText } from '../lib/i18n';
 
 export const transition = { name: 'fade' };
 
-const allPosts = await getAllBlogPosts();
+const locale = 'ja';
+const allPosts = await getAllBlogPosts(locale);
 
 const POSTS_PER_SECTION = 4;
 
@@ -15,7 +17,7 @@ import { Image } from 'astro:assets';
 import myImage from '../assets/images/img_profile.png';
 ---
 
-<Layout title="SAKUSPACE">
+<Layout title="SAKUSPACE" locale={locale}>
   <HeroSection title="SAKUSPACE" />
   <div class="py-16">
     <div class="container-lg container-base">
@@ -36,12 +38,15 @@ import myImage from '../assets/images/img_profile.png';
                   thumbnail={post.thumbnail}
                   tags={post.tags || []}
                   showTags={false}
+                  locale={locale}
                 />
               ))
           }
         </div>
         <div class="text-center mt-8">
-          <a href="/blog" class="btn-primary inline-block">すべての記事を見る</a>
+          <a href={localizedPath('/blog', locale)} class="btn-primary inline-block">
+            {uiText.blog.viewAll[locale]}
+          </a>
         </div>
       </section>
 
@@ -52,25 +57,28 @@ import myImage from '../assets/images/img_profile.png';
             <div class="w-32 h-32 rounded-full overflow-hidden flex-shrink-0">
               <Image
                 src={myImage}
-                alt="プロフィール画像"
+                alt={uiText.profile.imageAlt[locale]}
                 class="w-full h-full object-cover"
                 width="128"
                 height="128"
               />
             </div>
             <div class="flex-grow">
-              <h3 class="heading-h3 text-center md:text-left mb-2">サック/Sakku</h3>
+              <h3 class="heading-h3 text-center md:text-left mb-2">
+                {uiText.profile.name[locale]}
+              </h3>
               <p class="text-gray-700 dark:text-gray-300 mb-6 mb:mb-4 text-center md:text-left">
-                フロントエンドエンジニア / デザイナー
+                {uiText.profile.role[locale]}
               </p>
               <p class="text-gray-600 dark:text-gray-400">
-                フロントエンドエンジニアとしての経験とデザインの知識を活かし、Web制作をしています。<br
-                />最近はLLMを使って色々検証してます。
+                {uiText.profile.intro[locale]}<br />{uiText.profile.note[locale]}
               </p>
             </div>
           </div>
           <div class="mt-6 text-center">
-            <a href="/profile" class="btn-primary inline-block">詳しく見る</a>
+            <a href={localizedPath('/profile', locale)} class="btn-primary inline-block">
+              {uiText.profile.more[locale]}
+            </a>
           </div>
         </div>
       </section>

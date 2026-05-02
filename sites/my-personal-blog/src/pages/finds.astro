@@ -3,14 +3,16 @@ import Layout from '../layouts/Layout.astro';
 import HeroSection from '../components/Hero/HeroSection.astro';
 import SectionHeading from '../components/Section/SectionHeading.astro';
 import { getCollection } from 'astro:content';
+import { uiText } from '../lib/i18n';
 
 export const transition = { name: 'fade' };
 
+const locale = 'ja';
 const feedEntries = await getCollection('findsFeed');
 const feeds = feedEntries.flatMap((entry) => entry.data.feeds).filter((feed) => feed.enabled);
 ---
 
-<Layout title="FINDS | SAKUSPACE">
+<Layout title="FINDS | SAKUSPACE" locale={locale}>
   <HeroSection title="FINDS" />
 
   <div class="py-10">
@@ -19,11 +21,11 @@ const feeds = feedEntries.flatMap((entry) => entry.data.feeds).filter((feed) => 
         <SectionHeading title="What is FINDS" className="heading-h2 tracking-widest" />
         <div class="mt-6 space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed">
           <p>
-            SAKU自身がRSSフィードで購読しているブログや記事をシェアする場所です！<br />
-            気になった記事があればぜひ読みに行って、SNSなどでシェアされることをおすすめします！
+            {uiText.finds.description[locale]}<br />
+            {uiText.finds.recommendation[locale]}
           </p>
           <p class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-            ※ RSSフィードによる本文やOGPの再利用は著作権を考慮し非表示にしております。
+            {uiText.finds.copyright[locale]}
           </p>
         </div>
       </section>
@@ -68,7 +70,7 @@ const feeds = feedEntries.flatMap((entry) => entry.data.feeds).filter((feed) => 
                   rel="noopener noreferrer"
                   class="mt-3 inline-flex items-center text-sm text-gray-700 dark:text-gray-300 underline-offset-4 hover:underline"
                 >
-                  あなたもRSS購読する
+                  {uiText.finds.subscribe[locale]}
                   <span class="i-ic-open-in-new text-3.5 ml-1" aria-hidden="true" />
                 </a>
               </div>
