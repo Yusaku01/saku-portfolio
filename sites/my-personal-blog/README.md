@@ -10,15 +10,18 @@
 - 日本語 / 英語のブログ記事（MDX・リンクカード・脚注・コードファイル名表示・Qiita / Zenn 連携）、ブログ内検索、RSS、サイトマップ、OGP 画像生成
 - プロフィールと外部フィードをまとめた Finds ページ、ダークモード対応
 - Cloudflare Workers 上の問い合わせフォーム（Turnstile・D1・Email・Rate Limiting）
-- Astro・MDX・TypeScript・Cloudflare Workers 製。ツール管理は [`mise.toml`](mise.toml)（Node / pnpm / hk）、検査は oxlint・oxfmt・textlint・knip・Vitest・`node:test` と [`hk.pkl`](hk.pkl) の Git hooks
+- Astro・MDX・TypeScript・Cloudflare Workers 製。ツール管理は [`../../mise.toml`](../../mise.toml)（Node / pnpm / hk）、検査は oxlint・oxfmt・textlint・knip・Vitest・`node:test` と [`../../hk.pkl`](../../hk.pkl) の Git hooks
 
 ## クイックスタート
 
-Node・pnpm・hk のバージョンは [`mise.toml`](mise.toml) で管理しています。
+Node・pnpm・hk のバージョンは [`../../mise.toml`](../../mise.toml) で管理しています。
+
+リポジトリのルートから実行します。
 
 ```sh
 mise install
-pnpm install
+pnpm install --frozen-lockfile
+cd sites/my-personal-blog
 pnpm run dev
 ```
 

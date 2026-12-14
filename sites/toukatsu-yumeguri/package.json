@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.3.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
@@ -16,8 +15,8 @@
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
-    "@astrojs/sitemap": "3.7.7",
-    "astro": "7.4.14",
+    "@astrojs/sitemap": "catalog:",
+    "astro": "catalog:",
     "leaflet": "1.9.4",
     "typescript": "6.0.3",
     "zod": "4.6.7"
@@ -31,7 +30,7 @@
     "prettier": "3.10.2",
     "prettier-plugin-astro": "0.14.1",
     "typescript-eslint": "8.75.0",
-    "vitest": "5.1.2",
+    "vitest": "catalog:",
     "wrangler": "4.171.1"
   }
 }

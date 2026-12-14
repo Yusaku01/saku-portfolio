@@ -4,13 +4,16 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - 'src/content/blog/**/*.md'
-      - 'src/content/blog/**/*.mdx'
+      - 'sites/my-personal-blog/src/content/blog/**'
       - 'package.json'
+      - 'pnpm-workspace.yaml'
       - 'pnpm-lock.yaml'
-      - '.textlintrc.cjs'
-      - 'scripts/lint-blog-text.mjs'
+      - 'mise.toml'
+      - 'hk.pkl'
       - '.github/workflows/textlint-blog.yml'
+      - 'sites/my-personal-blog/package.json'
+      - 'sites/my-personal-blog/.textlintrc.cjs'
+      - 'sites/my-personal-blog/scripts/lint-blog-text.mjs'
 
 env:
   HK: '0'
@@ -21,6 +24,10 @@ concurrency:
 
 jobs:
   textlint-blog:
+    defaults:
+      run:
+        working-directory: sites/my-personal-blog
+        shell: bash
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -33,31 +40,29 @@ jobs:
         uses: jdx/mise-action@v5
 
       - name: Install dependencies
+        working-directory: .
         run: pnpm install --frozen-lockfile
 
       - name: Get changed blog articles
         id: changes
         uses: tj-actions/changed-files@v45
         with:
+          json: true
+          escape_json: false
+          safe_output: false
           files: |
-            src/content/blog/**/*.md
-            src/content/blog/**/*.mdx
-
-      - name: Short-circuit if nothing to do
-        if: steps.changes.outputs.any_changed == 'false'
-        run: echo "No changed blog articles. Skipping."
-
-      - name: List changed files
-        if: steps.changes.outputs.any_changed == 'true'
-        run: |
-          echo "Changed blog files:" ${{ steps.changes.outputs.all_changed_files }}
+            sites/my-personal-blog/src/content/blog/**/*.md
+            sites/my-personal-blog/src/content/blog/**/*.mdx
 
       - name: Run textlint for changed blog articles
         id: textlint
         if: steps.changes.outputs.any_changed == 'true'
         continue-on-error: true
+        env:
+          CHANGED_FILES: ${{ steps.changes.outputs.all_changed_files }}
         run: |
-          pnpm run lint:text:ci -- --format github ${{ steps.changes.outputs.all_changed_files }}
+          mapfile -d '' -t files < <(jq -j '.[] | ltrimstr("sites/my-personal-blog/"), "\u0000"' <<< "$CHANGED_FILES")
+          pnpm run lint:text:ci -- --format github "${files[@]}"
 
       - name: Add summary
         if: always()

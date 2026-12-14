@@ -9,7 +9,7 @@
 
 ## 主な技術構成
 
-- Astro v6
+- Astro v7
 - TypeScript
 - Leaflet + OpenStreetMap
 - Astro Content Collection + JSON
@@ -21,8 +21,12 @@
 
 パッケージマネージャーはpnpmを使用しています。
 
+リポジトリのルートから実行します。
+
 ```sh
-pnpm install
+mise install
+pnpm install --frozen-lockfile
+cd sites/toukatsu-yumeguri
 pnpm run dev
 pnpm run test
 pnpm run lint

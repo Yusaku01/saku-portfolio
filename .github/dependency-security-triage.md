@@ -1,8 +1,8 @@
 # Dependency security triage policy
 
 This document is the repository source of truth for deciding which dependency security alerts
-should produce an automated Draft pull request. Dependabot Alerts remain enabled, while native
-Dependabot security-update pull requests remain disabled to avoid unreviewed and duplicate pull
+should produce an automated Draft pull request. Keep Dependabot Alerts enabled and native
+Dependabot security-update pull requests disabled to avoid unreviewed and duplicate pull
 requests.
 
 ## Required evidence
@@ -54,7 +54,7 @@ pnpm audit
 pnpm audit --prod
 pnpm run test
 pnpm run lint
-pnpm run astro check
+pnpm --filter my-personal-blog run typecheck
 pnpm run build
 pnpm run format:check
 git diff --check

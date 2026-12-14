@@ -1,5 +1,7 @@
 # 東葛湯めぐりマップの作業ガイド
 
+コマンドとサイト内のパスは `sites/toukatsu-yumeguri` を基準にする。
+
 設計・UI・施設情報を変更する前に [CONTEXT.md](CONTEXT.md) を読む。
 施設情報とページ配置の規約は [CONTRIBUTING.md](CONTRIBUTING.md) を参照する。
 

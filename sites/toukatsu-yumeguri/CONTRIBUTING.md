@@ -10,8 +10,12 @@
 
 ## 開発
 
+リポジトリのルートから実行します。
+
 ```sh
-pnpm install
+mise install
+pnpm install --frozen-lockfile
+cd sites/toukatsu-yumeguri
 pnpm run dev
 pnpm run test
 pnpm run build

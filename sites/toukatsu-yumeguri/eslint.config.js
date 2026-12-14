@@ -72,6 +72,12 @@ export default defineConfig(
     },
   },
   {
-    ignores: [".astro/", ".wrangler/", "dist/", "node_modules/"],
+    ignores: [
+      ".astro/",
+      ".astro-cache/",
+      ".wrangler/",
+      "dist/",
+      "node_modules/",
+    ],
   },
 );

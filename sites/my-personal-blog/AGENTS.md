@@ -1,6 +1,8 @@
 # Repository Guidelines
 
-Astro・MDX・TypeScript で構築された個人ブログ / ポートフォリオ。リポジトリ全体に適用する指針として、既存のコンテンツ運用と表示体験を保ち、依頼の目的に必要な変更を行う。
+コマンドとサイト内のパスは `sites/my-personal-blog` を基準にする。
+
+Astro・MDX・TypeScript で構築された個人ブログ / ポートフォリオ。このサイト全体に適用する指針として、既存のコンテンツ運用と表示体験を保ち、依頼の目的に必要な変更を行う。
 
 ## 作業範囲と完了条件
 
@@ -14,7 +16,7 @@ Astro・MDX・TypeScript で構築された個人ブログ / ポートフォリ�
 ## 実装とコンテンツの方針
 
 - 変更対象の実装・設定・スクリプトを確認する。バージョンやコマンドなどの事実は実ファイルを正とし、関連資料は作業に必要なものだけ読む。
-- 依存パッケージの追加・更新時は、`package.json` と `pnpm-workspace.yaml` の override 値を exact pin にし、lockfile を更新する。キャレットなどのバージョン範囲指定を残さない。
+- 依存パッケージの追加・更新時は、`package.json` と `../../pnpm-workspace.yaml` の override 値を exact pin にし、lockfile を更新する。キャレットなどのバージョン範囲指定を残さない。
 - ルーティングは `src/pages/`、レイアウトは `src/layouts/`、ドメインロジックは `src/lib/` に置く。検索・問い合わせ・外部フィードは既存実装を再利用する。`@/*` は `src/*` のエイリアス。
 - ページファイルは動的ルート（`[...slug]` など）を除き `<ディレクトリ>/index.astro` にする。
 - 日英で共通のページは `src/pages/[...locale]/` に 1 つだけ置き、`getLocaleStaticPaths()`（`src/lib/i18n.ts`）でロケールごとに生成する。ロケールで異なる文言は `Record<Locale, …>` のデータで渡し、テンプレートを複製しない。
@@ -26,7 +28,7 @@ Astro・MDX・TypeScript で構築された個人ブログ / ポートフォリ�
 - Markdown / MDX の変換を変更する場合は `src/lib/markdown/`、`src/lib/remark/`、`src/lib/rehype/` の既存ルールに合わせる。
 - Cloudflare adapter と `output: 'server'` を使用する。ページごとの事前生成は `prerender` を確認する。問い合わせは `src/pages/[...locale]/contact/index.astro` の `prerender = false` を保ち、`src/lib/contact/` の Turnstile 検証・D1 保存・Email 通知の境界を維持する。
 - コードと設定ファイルにコメントを書かない。コメントに頼ると設計やコードの改善を妥協しやすいため、意図は命名・型・関数分割・テストで表す。例外は第三者コードのライセンス表記（`/*! ... */`）だけとする。
-- 整形・lint は `.oxfmtrc.json`（oxfmt）と `.oxlintrc.json`（oxlint）に従う。Git hooks は mise が入れる hk（`hk.pkl`）で実行する。コンポーネントは `PascalCase`、関数は `camelCase`、環境変数は `SCREAMING_SNAKE_CASE`。`any` は避け、未使用変数は `_` プレフィックスを使う。
+- 整形・lint は `.oxfmtrc.json`（oxfmt）と `.oxlintrc.json`（oxlint）に従う。Git hooks は mise が入れる hk（`../../hk.pkl`）で実行する。コンポーネントは `PascalCase`、関数は `camelCase`、環境変数は `SCREAMING_SNAKE_CASE`。`any` は避け、未使用変数は `_` プレフィックスを使う。
 - シークレットはコミットしない。環境変数は `.env` と `cloudflare.config.ts` の `env` で管理し（一覧は `README.md`）、クライアントに公開する値にだけ `PUBLIC_` プレフィックスを付ける。
 
 ## 検証
@@ -60,13 +62,13 @@ Astro・MDX・TypeScript で構築された個人ブログ / ポートフォリ�
 
 | 作業                                                       | 参照先                                                                                             |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Node・pnpm・チェック手順の確認                             | `mise.toml`、`hk.pkl`、`package.json`、`.github/workflows/`                                        |
+| Node・pnpm・チェック手順の確認                             | `../../mise.toml`、`../../hk.pkl`、`package.json`、`../../.github/workflows/`                      |
 | ビルド・配信設定の変更                                     | `astro.config.mjs`、`cloudflare.config.ts`                                                         |
 | 環境変数・問い合わせ binding の変更                        | `README.md`、`cloudflare.config.ts`、`src/lib/contact/types.ts`                                    |
 | OGP 生成の変更                                             | `scripts/build-ogp.ts`、`scripts/build-ogp-core.ts`                                                |
 | Web API・CSS・アクセシビリティ・性能・ブラウザ互換性の判断 | [.agents/skills/modern-web-guidance/SKILL.md](.agents/skills/modern-web-guidance/SKILL.md)         |
 | Nani を指定した翻訳レビュー                                | [.agents/skills/nani-translation-review/SKILL.md](.agents/skills/nani-translation-review/SKILL.md) |
-| 依存脆弱性の調査・修正                                     | [.github/dependency-security-triage.md](.github/dependency-security-triage.md) を先に読む          |
+| 依存脆弱性の調査・修正                                     | [.github/dependency-security-triage.md](../../.github/dependency-security-triage.md) を先に読む    |
 
 ## コミットと PR
 
