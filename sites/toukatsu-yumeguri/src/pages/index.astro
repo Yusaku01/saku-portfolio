@@ -1,49 +1,45 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PlaceSheet from "../components/PlaceSheet.astro";
-import { getFeatureFilterCounts } from "../lib/filters";
-import { getCityCounts, getSpas } from "../lib/spas";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceSheet from '../components/PlaceSheet.astro';
+import { getFeatureFilterCounts } from '../lib/filters';
+import { getCityCounts, getSpas } from '../lib/spas';
 
 const spas = await getSpas();
 const cityCounts = getCityCounts(spas);
 const featureCounts = getFeatureFilterCounts(spas);
 const totalSpaCount = spas.length;
-const siteName = "東葛湯めぐりマップ";
-const fallbackSiteUrl = "https://toukatsu-yumeguri.sakuspace.workers.dev";
-const siteUrl =
-  import.meta.env.PUBLIC_SITE_URL ?? Astro.site?.toString() ?? fallbackSiteUrl;
-const homeUrl = new URL("/", siteUrl).toString();
-const pageTitle = "東葛の温浴施設を地図で探す";
+const siteName = '東葛湯めぐりマップ';
+const fallbackSiteUrl = 'https://toukatsu-yumeguri.sakuspace.workers.dev';
+const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? Astro.site?.toString() ?? fallbackSiteUrl;
+const homeUrl = new URL('/', siteUrl).toString();
+const pageTitle = '東葛の温浴施設を地図で探す';
 const pageDescription = `松戸・柏・流山などの東葛地域を中心に、温浴施設${totalSpaCount}件をすぐに探せるマップアプリです。`;
 const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": "WebSite",
-      "@id": `${homeUrl}#website`,
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#website`,
       name: siteName,
-      alternateName: [
-        "東葛湯めぐり",
-        "toukatsu-yumeguri.sakuspace.workers.dev",
-      ],
+      alternateName: ['東葛湯めぐり', 'toukatsu-yumeguri.sakuspace.workers.dev'],
       url: homeUrl,
-      inLanguage: "ja",
+      inLanguage: 'ja',
     },
     {
-      "@type": "WebPage",
-      "@id": `${homeUrl}#webpage`,
+      '@type': 'WebPage',
+      '@id': `${homeUrl}#webpage`,
       name: `${pageTitle} | ${siteName}`,
       description: pageDescription,
       url: homeUrl,
-      isPartOf: { "@id": `${homeUrl}#website` },
+      isPartOf: { '@id': `${homeUrl}#website` },
       mainEntity: {
-        "@type": "ItemList",
+        '@type': 'ItemList',
         numberOfItems: totalSpaCount,
         itemListElement: spas.map((spa, index) => ({
-          "@type": "ListItem",
+          '@type': 'ListItem',
           position: index + 1,
           item: {
-            "@type": "LocalBusiness",
+            '@type': 'LocalBusiness',
             name: spa.name,
             address: spa.address,
             url: spa.officialUrl,
@@ -93,8 +89,7 @@ const structuredData = {
       aria-label="温浴施設の地図"
       aria-describedby="prototype-map-instructions"
       data-spas={JSON.stringify(spas)}
-    >
-    </div>
+    ></div>
 
     <header class="prototype-header" aria-label="サイトナビゲーション">
       <a class="prototype-brand" href="/" aria-label="東葛湯めぐりマップ">
@@ -105,8 +100,7 @@ const structuredData = {
       </a>
       <details class="prototype-menu">
         <summary>
-          <span class="prototype-icon prototype-icon--menu" aria-hidden="true"
-          ></span>
+          <span class="prototype-icon prototype-icon--menu" aria-hidden="true"></span>
           <span>MENU</span>
         </summary>
         <nav aria-label="サイトメニュー">
@@ -134,19 +128,17 @@ const structuredData = {
           <span>すべて</span>
           <span class="prototype-count">{totalSpaCount}</span>
         </button>
-        {
-          cityCounts.map(({ city, count }) => (
-            <button
-              type="button"
-              data-prototype-city={city}
-              aria-pressed="false"
-              aria-label={`${city}の施設に絞り込む。${count}件`}
-            >
-              <span>{city}</span>
-              <span class="prototype-count">{count}</span>
-            </button>
-          ))
-        }
+        {cityCounts.map(({ city, count }) => (
+          <button
+            type="button"
+            data-prototype-city={city}
+            aria-pressed="false"
+            aria-label={`${city}の施設に絞り込む。${count}件`}
+          >
+            <span>{city}</span>
+            <span class="prototype-count">{count}</span>
+          </button>
+        ))}
       </div>
 
       <div class="prototype-filter-line">
@@ -156,44 +148,28 @@ const structuredData = {
           aria-label="特徴で絞り込み"
           data-prototype-feature-list
         >
-          {
-            featureCounts.map(({ id, label, count }) => (
-              <button
-                type="button"
-                data-prototype-feature={id}
-                aria-pressed="false"
-                aria-label={`${label}で絞り込む。${count}件`}
-              >
-                <span
-                  class:list={["prototype-icon", `prototype-icon--${id}`]}
-                  aria-hidden="true"
-                />
-                <span>{label}</span>
-              </button>
-            ))
-          }
+          {featureCounts.map(({ id, label, count }) => (
+            <button
+              type="button"
+              data-prototype-feature={id}
+              aria-pressed="false"
+              aria-label={`${label}で絞り込む。${count}件`}
+            >
+              <span class:list={['prototype-icon', `prototype-icon--${id}`]} aria-hidden="true" />
+              <span>{label}</span>
+            </button>
+          ))}
         </div>
       </div>
 
       <div class="prototype-filter-status-row">
-        <div
-          class="prototype-status-copy"
-          aria-live="polite"
-          aria-atomic="true"
-        >
+        <div class="prototype-status-copy" aria-live="polite" aria-atomic="true">
           <p class="prototype-status" data-prototype-status>
             {totalSpaCount}件
           </p>
         </div>
-        <button
-          class="prototype-clear"
-          type="button"
-          data-prototype-clear
-          hidden
-        >
-          <span
-            class="prototype-icon prototype-icon--refresh"
-            aria-hidden="true"></span>
+        <button class="prototype-clear" type="button" data-prototype-clear hidden>
+          <span class="prototype-icon prototype-icon--refresh" aria-hidden="true"></span>
           <span>クリア</span>
         </button>
       </div>
@@ -209,8 +185,7 @@ const structuredData = {
       aria-hidden="true"
     >
       <div class="prototype-progress-head">
-        <span class="prototype-icon prototype-icon--badge" aria-hidden="true"
-        ></span>
+        <span class="prototype-icon prototype-icon--badge" aria-hidden="true"></span>
         <div class="prototype-progress-copy">
           <p class="prototype-progress-eyebrow">湯めぐり記録</p>
           <p
@@ -227,8 +202,7 @@ const structuredData = {
           data-yumeguri-progress-dismiss
           aria-label="湯めぐり進捗を閉じる"
         >
-          <span class="prototype-icon prototype-icon--close" aria-hidden="true"
-          ></span>
+          <span class="prototype-icon prototype-icon--close" aria-hidden="true"></span>
         </button>
       </div>
       <div
@@ -261,17 +235,14 @@ const structuredData = {
       aria-label="湯めぐり記録を開く"
       hidden
     >
-      <span class="prototype-icon prototype-icon--badge" aria-hidden="true"
-      ></span>
+      <span class="prototype-icon prototype-icon--badge" aria-hidden="true"></span>
       <span>記録</span>
     </button>
     <script is:inline>
       (() => {
-        const storageKey = "toukatsu-yumeguri:user-state:v1";
-        const progress = document.querySelector("[data-yumeguri-progress]");
-        const openButton = document.querySelector(
-          "[data-yumeguri-progress-open]",
-        );
+        const storageKey = 'toukatsu-yumeguri:user-state:v1';
+        const progress = document.querySelector('[data-yumeguri-progress]');
+        const openButton = document.querySelector('[data-yumeguri-progress-open]');
         if (!progress || !openButton) return;
 
         try {
@@ -281,25 +252,21 @@ const structuredData = {
 
           if (isDismissed) {
             openButton.hidden = false;
-            openButton.setAttribute("aria-expanded", "false");
+            openButton.setAttribute('aria-expanded', 'false');
           }
         } catch {
-          progress.classList.remove("is-hidden");
-          progress.removeAttribute("aria-hidden");
+          progress.classList.remove('is-hidden');
+          progress.removeAttribute('aria-hidden');
           openButton.hidden = true;
-          openButton.setAttribute("aria-expanded", "true");
+          openButton.setAttribute('aria-expanded', 'true');
         }
       })();
     </script>
 
-    <PlaceSheet
-      variant="map"
-      ariaLabel="選択した温浴施設"
-      gripLabel="施設カードをたたむ"
-    />
+    <PlaceSheet variant="map" ariaLabel="選択した温浴施設" gripLabel="施設カードをたたむ" />
   </main>
   <script>
-    import "../scripts/map";
+    import '../scripts/map';
   </script>
 </BaseLayout>
 
@@ -343,10 +310,8 @@ const structuredData = {
     inset-inline: 0;
     block-size: var(--prototype-top-panel-height);
     pointer-events: none;
-    content: "";
-    background:
-      linear-gradient(180deg, rgb(255 251 246 / 98%), rgb(255 251 246 / 94%)),
-      #fffaf7;
+    content: '';
+    background: linear-gradient(180deg, rgb(255 251 246 / 98%), rgb(255 251 246 / 94%)), #fffaf7;
   }
 
   #prototype-map-canvas {
@@ -361,8 +326,7 @@ const structuredData = {
   }
 
   .prototype-map :global(.prototype-leaflet-pin.is-selected) {
-    filter: saturate(1.16) contrast(1.06)
-      drop-shadow(0 0 0.45rem rgb(200 32 6 / 46%));
+    filter: saturate(1.16) contrast(1.06) drop-shadow(0 0 0.45rem rgb(200 32 6 / 46%));
   }
 
   .prototype-header {
@@ -430,8 +394,8 @@ const structuredData = {
     inline-size: 1.15rem;
     block-size: 1.15rem;
     background: currentColor;
-    -webkit-mask: url("/onsen.svg") center / contain no-repeat;
-    mask: url("/onsen.svg") center / contain no-repeat;
+    -webkit-mask: url('/onsen.svg') center / contain no-repeat;
+    mask: url('/onsen.svg') center / contain no-repeat;
   }
 
   .prototype-brand span:last-child {
@@ -574,14 +538,14 @@ const structuredData = {
       transform 180ms var(--prototype-ease);
   }
 
-  .prototype-chip-row button:hover:not([aria-pressed="true"]),
+  .prototype-chip-row button:hover:not([aria-pressed='true']),
   .prototype-clear:hover {
     color: var(--prototype-ink);
     background: var(--prototype-surface-hover);
     border-color: rgb(80 45 28 / 22%);
   }
 
-  .prototype-chip-row button:active:not([aria-pressed="true"]),
+  .prototype-chip-row button:active:not([aria-pressed='true']),
   .prototype-clear:active {
     color: var(--prototype-ink);
     background: var(--prototype-surface-pressed);
@@ -589,16 +553,15 @@ const structuredData = {
     transform: translateY(1px);
   }
 
-  .prototype-chip-row button[aria-pressed="true"] {
+  .prototype-chip-row button[aria-pressed='true'] {
     color: #fff;
     background:
-      linear-gradient(135deg, rgb(255 132 82 / 24%), transparent 54%),
-      var(--prototype-brand);
+      linear-gradient(135deg, rgb(255 132 82 / 24%), transparent 54%), var(--prototype-brand);
     border-color: var(--prototype-brand);
   }
 
-  .prototype-chip-row button[aria-pressed="true"]:hover,
-  .prototype-chip-row button[aria-pressed="true"]:active {
+  .prototype-chip-row button[aria-pressed='true']:hover,
+  .prototype-chip-row button[aria-pressed='true']:active {
     color: #fff;
     background:
       linear-gradient(135deg, rgb(255 128 84 / 18%), transparent 54%),
@@ -606,7 +569,7 @@ const structuredData = {
     border-color: var(--prototype-brand-pressed);
   }
 
-  .prototype-chip-row button[aria-pressed="true"]:active {
+  .prototype-chip-row button[aria-pressed='true']:active {
     transform: translateY(1px);
   }
 
@@ -626,20 +589,20 @@ const structuredData = {
     backdrop-filter: blur(8px);
   }
 
-  [data-prototype-feature-list] button:hover:not([aria-pressed="true"]) {
+  [data-prototype-feature-list] button:hover:not([aria-pressed='true']) {
     color: var(--prototype-ink);
     background: rgb(255 246 239 / 78%);
     border-color: rgb(80 45 28 / 16%);
   }
 
-  [data-prototype-feature-list] button[aria-pressed="true"] {
+  [data-prototype-feature-list] button[aria-pressed='true'] {
     color: var(--prototype-brand-dark);
     background: #fff0e6;
     border-color: rgb(200 32 6 / 28%);
   }
 
-  [data-prototype-feature-list] button[aria-pressed="true"]:hover,
-  [data-prototype-feature-list] button[aria-pressed="true"]:active {
+  [data-prototype-feature-list] button[aria-pressed='true']:hover,
+  [data-prototype-feature-list] button[aria-pressed='true']:active {
     color: var(--prototype-brand-dark);
     background: #ffe7d8;
     border-color: rgb(200 32 6 / 36%);
@@ -662,7 +625,7 @@ const structuredData = {
     text-box: trim-both cap alphabetic;
   }
 
-  .prototype-chip-row button[aria-pressed="true"] .prototype-count {
+  .prototype-chip-row button[aria-pressed='true'] .prototype-count {
     color: #fff;
     background: rgb(69 20 6 / 20%);
   }
@@ -779,11 +742,7 @@ const structuredData = {
     block-size: 2rem;
     padding: 0;
     place-items: center;
-    color: color-mix(
-      in oklab,
-      var(--prototype-muted),
-      var(--prototype-ink) 18%
-    );
+    color: color-mix(in oklab, var(--prototype-muted), var(--prototype-ink) 18%);
     background: rgb(255 251 247 / 88%);
     border: 1px solid rgb(80 45 28 / 10%);
     border-radius: 999px;
@@ -928,71 +887,71 @@ const structuredData = {
   }
 
   :global(.prototype-icon--menu) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/menu.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/menu.svg');
   }
 
   :global(.prototype-icon--sauna) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/flame.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/flame.svg');
   }
 
   :global(.prototype-icon--onsen) {
-    --prototype-icon-url: url("/onsen.svg");
+    --prototype-icon-url: url('/onsen.svg');
   }
 
   :global(.prototype-icon--bath) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/droplets.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/droplets.svg');
   }
 
   :global(.prototype-icon--ganbanyoku) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/layers-2.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/layers-2.svg');
   }
 
   :global(.prototype-icon--food) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/utensils.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/utensils.svg');
   }
 
   :global(.prototype-icon--station) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/train-front.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/train-front.svg');
   }
 
   :global(.prototype-icon--refresh) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/rotate-cw.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/rotate-cw.svg');
   }
 
   :global(.prototype-icon--map-pin) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/map-pin.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/map-pin.svg');
   }
 
   :global(.prototype-icon--map) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/map.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/map.svg');
   }
 
   :global(.prototype-icon--bus) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/bus-front.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/bus-front.svg');
   }
 
   :global(.prototype-icon--external) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/external-link.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/external-link.svg');
   }
 
   :global(.prototype-icon--check) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/circle-check.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/circle-check.svg');
   }
 
   :global(.prototype-icon--bookmark) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/bookmark.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/bookmark.svg');
   }
 
   :global(.prototype-icon--close) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/x.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/x.svg');
   }
 
   :global(.prototype-icon--badge) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/badge-check.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/badge-check.svg');
   }
 
   :global(.prototype-icon--chevron) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/chevron-right.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/chevron-right.svg');
   }
 
   :global(.prototype-selected-card) {
@@ -1081,24 +1040,24 @@ const structuredData = {
     line-height: 1.25;
   }
 
-  :global(.prototype-memory-action--visited[aria-pressed="true"]) {
+  :global(.prototype-memory-action--visited[aria-pressed='true']) {
     color: #22604a;
     background: #e9f5ef;
     border-color: rgb(34 96 74 / 28%);
   }
 
-  :global(.prototype-memory-action--visited[aria-pressed="true"]:hover) {
+  :global(.prototype-memory-action--visited[aria-pressed='true']:hover) {
     background: #dff0e8;
     border-color: rgb(34 96 74 / 38%);
   }
 
-  :global(.prototype-memory-action--interested[aria-pressed="true"]) {
+  :global(.prototype-memory-action--interested[aria-pressed='true']) {
     color: #76470a;
     background: #fff3d8;
     border-color: rgb(166 104 18 / 30%);
   }
 
-  :global(.prototype-memory-action--interested[aria-pressed="true"]:hover) {
+  :global(.prototype-memory-action--interested[aria-pressed='true']:hover) {
     background: #ffeabe;
     border-color: rgb(166 104 18 / 40%);
   }
@@ -1132,9 +1091,8 @@ const structuredData = {
     display: block;
     block-size: 0.25rem;
     pointer-events: none;
-    content: "";
-    background: var(--prototype-dot-divider) left center / 0.48rem 0.25rem
-      repeat-x;
+    content: '';
+    background: var(--prototype-dot-divider) left center / 0.48rem 0.25rem repeat-x;
   }
 
   :global(.prototype-place-detail-label) {

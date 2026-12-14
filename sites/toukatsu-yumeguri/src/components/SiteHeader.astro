@@ -1,11 +1,11 @@
 ---
 type Props = {
-  current?: "map" | "list" | "my" | "terms";
+  current?: 'map' | 'list' | 'my' | 'terms';
 };
 
-const current = Astro.props.current ?? "map";
-const mapPrefetch = current === "map" ? undefined : "viewport";
-const mapReload = current === "map" ? undefined : true;
+const current = Astro.props.current ?? 'map';
+const mapPrefetch = current === 'map' ? undefined : 'viewport';
+const mapReload = current === 'map' ? undefined : true;
 ---
 
 <header class="site-header" transition:name="site-header">
@@ -26,19 +26,21 @@ const mapReload = current === "map" ? undefined : true;
     <nav aria-label="主要ページ">
       <a
         href="/"
-        aria-current={current === "map" ? "page" : undefined}
+        aria-current={current === 'map' ? 'page' : undefined}
         data-astro-prefetch={mapPrefetch}
-        data-astro-reload={mapReload}>地図</a
+        data-astro-reload={mapReload}
       >
-      <a href="/list/" aria-current={current === "list" ? "page" : undefined}
-        >一覧</a
-      >
-      <a href="/my/" aria-current={current === "my" ? "page" : undefined}
-        >マイページ</a
-      >
-      <a href="/terms/" aria-current={current === "terms" ? "page" : undefined}
-        >利用規約</a
-      >
+        地図
+      </a>
+      <a href="/list/" aria-current={current === 'list' ? 'page' : undefined}>
+        一覧
+      </a>
+      <a href="/my/" aria-current={current === 'my' ? 'page' : undefined}>
+        マイページ
+      </a>
+      <a href="/terms/" aria-current={current === 'terms' ? 'page' : undefined}>
+        利用規約
+      </a>
     </nav>
   </details>
 </header>

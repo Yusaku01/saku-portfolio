@@ -1,9 +1,9 @@
-import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
-import { z } from "astro/zod";
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const spas = defineCollection({
-  loader: glob({ pattern: "**/*.json", base: "./src/content/spas" }),
+  loader: glob({ pattern: '**/*.json', base: './src/content/spas' }),
   schema: z.object({
     id: z.string(),
     name: z.string(),

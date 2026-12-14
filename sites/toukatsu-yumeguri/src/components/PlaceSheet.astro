@@ -1,34 +1,26 @@
 ---
 type Props = {
-  variant: "map" | "my";
+  variant: 'map' | 'my';
   ariaLabel: string;
   gripLabel: string;
 };
 
 const { variant, ariaLabel, gripLabel } = Astro.props;
-const isMap = variant === "map";
-const sheetClass = isMap ? "prototype-place-sheet" : "prototype-my-sheet";
-const gripClass = isMap ? "prototype-grip" : "prototype-my-sheet-grip";
+const isMap = variant === 'map';
+const sheetClass = isMap ? 'prototype-place-sheet' : 'prototype-my-sheet';
+const gripClass = isMap ? 'prototype-grip' : 'prototype-my-sheet-grip';
 const hostAttributes = isMap
-  ? { "data-prototype-card": "" }
-  : { "data-yumeguri-my-sheet-card": "" };
+  ? { 'data-prototype-card': '' }
+  : { 'data-yumeguri-my-sheet-card': '' };
 const gripAttributes = isMap
-  ? { "data-prototype-grip": "" }
-  : { "data-yumeguri-my-sheet-grip": "" };
+  ? { 'data-prototype-grip': '' }
+  : { 'data-yumeguri-my-sheet-grip': '' };
 const sheetAttributes = isMap
-  ? { "data-prototype-panel": "" }
-  : { "data-yumeguri-my-sheet": "", tabindex: "-1" };
+  ? { 'data-prototype-panel': '' }
+  : { 'data-yumeguri-my-sheet': '', tabindex: '-1' };
 ---
 
-{
-  !isMap && (
-    <div
-      class="prototype-my-sheet-backdrop"
-      data-yumeguri-my-sheet-backdrop
-      hidden
-    />
-  )
-}
+{!isMap && <div class="prototype-my-sheet-backdrop" data-yumeguri-my-sheet-backdrop hidden />}
 <aside
   class={sheetClass}
   aria-label={ariaLabel}
@@ -36,8 +28,18 @@ const sheetAttributes = isMap
   data-place-sheet={variant}
   {...sheetAttributes}
 >
-  {
-    isMap ? (
+  {isMap ? (
+    <button
+      class={gripClass}
+      type="button"
+      aria-label={gripLabel}
+      data-place-sheet-grip
+      {...gripAttributes}
+    >
+      <span aria-hidden="true" />
+    </button>
+  ) : (
+    <div class={`${sheetClass}-head`}>
       <button
         class={gripClass}
         type="button"
@@ -47,20 +49,8 @@ const sheetAttributes = isMap
       >
         <span aria-hidden="true" />
       </button>
-    ) : (
-      <div class={`${sheetClass}-head`}>
-        <button
-          class={gripClass}
-          type="button"
-          aria-label={gripLabel}
-          data-place-sheet-grip
-          {...gripAttributes}
-        >
-          <span aria-hidden="true" />
-        </button>
-      </div>
-    )
-  }
+    </div>
+  )}
   <div class="prototype-card-host" {...hostAttributes}></div>
 </aside>
 

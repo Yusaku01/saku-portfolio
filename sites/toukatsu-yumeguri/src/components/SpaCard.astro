@@ -1,6 +1,6 @@
 ---
-import type { Spa } from "../lib/types";
-import { getSpaTagGroups } from "../lib/tag-groups";
+import type { Spa } from '../lib/types';
+import { getSpaTagGroups } from '../lib/tag-groups';
 
 type Props = {
   spa: Spa;
@@ -20,29 +20,23 @@ const tagGroups = getSpaTagGroups(spa);
     <h2>{spa.name}</h2>
     {spa.notes && <p class="spa-summary">{spa.notes}</p>}
     <div class="spa-detail-list">
-      {
-        tagGroups.length > 0 && (
-          <div class="spa-detail-row">
-            <span class="spa-detail-label">特徴</span>
-            <div
-              class="tag-groups"
-              role="group"
-              aria-label={`${spa.name}の特徴`}
-            >
-              {tagGroups.map((group) => (
-                <div class="tag-group">
-                  <span class="tag-group-label">{group.label}</span>
-                  <ul class="tag-list">
-                    {group.tags.map((tag) => (
-                      <li>{tag}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+      {tagGroups.length > 0 && (
+        <div class="spa-detail-row">
+          <span class="spa-detail-label">特徴</span>
+          <div class="tag-groups" role="group" aria-label={`${spa.name}の特徴`}>
+            {tagGroups.map((group) => (
+              <div class="tag-group">
+                <span class="tag-group-label">{group.label}</span>
+                <ul class="tag-list">
+                  {group.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        )
-      }
+        </div>
+      )}
       <div class="spa-detail-row">
         <span class="spa-detail-label">住所</span>
         <address translate="no">{spa.address}</address>
