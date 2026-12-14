@@ -244,6 +244,9 @@ importers:
       '@astrojs/ts-content-mapper':
         specifier: 'catalog:'
         version: 0.2.0
+      oxc-parser:
+        specifier: 0.161.0
+        version: 0.161.0
 
   sites/my-personal-blog:
     dependencies:

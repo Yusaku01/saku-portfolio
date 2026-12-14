@@ -1,6 +1,10 @@
 amends "hk:/Config.pkl"
 
 local linters = new Mapping<String, Step> {
+  ["no-comments"] {
+    glob = "**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,astro,svelte,css,yaml,yml,toml,jsonc,pkl}"
+    check = "node scripts/check-no-comments.mjs {{files}}"
+  }
   ["oxfmt"] {
     dir = "sites/my-personal-blog"
     glob = "**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,astro,json,jsonc,yaml,yml,md,mdx,css}"
