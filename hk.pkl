@@ -14,15 +14,22 @@ local linters = new Mapping<String, Step> {
     check = "pnpm exec oxlint --deny-warnings {{files}}"
     fix = "pnpm exec oxlint --fix {{files}}"
   }
-  ["prettier"] {
+  ["toukatsu-format"] {
     dir = "sites/toukatsu-yumeguri"
-    glob = "**/*"
-    check = "pnpm exec prettier --ignore-unknown --check {{files}}"
-    fix = "pnpm exec prettier --ignore-unknown --write {{files}}"
+    glob = "**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,astro,json,jsonc,yaml,yml,md,mdx,css}"
+    exclude = List("wrangler.jsonc")
+    check = "pnpm exec oxfmt --check {{files}}"
+    fix = "pnpm exec oxfmt {{files}}"
   }
-  ["eslint"] {
+  ["toukatsu-lint"] {
     dir = "sites/toukatsu-yumeguri"
-    glob = "**/*.{js,mjs,cjs,ts,astro}"
+    glob = "**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,astro}"
+    check = "pnpm exec oxlint --deny-warnings {{files}}"
+    fix = "pnpm exec oxlint --fix {{files}}"
+  }
+  ["toukatsu-astro-js"] {
+    dir = "sites/toukatsu-yumeguri"
+    glob = "**/*.{js,mjs,cjs,astro}"
     check = "pnpm exec eslint {{files}}"
     fix = "pnpm exec eslint --fix {{files}}"
   }

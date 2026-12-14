@@ -14,4 +14,4 @@ pnpm --filter my-personal-blog run dev
 
 開発サーバーは対象を選んで起動します。ルートの `pnpm run lint`、`pnpm run format:check`、`pnpm test`、`pnpm build` は両サイトを検査・ビルドします。`hk check --all` はサイトごとの整形と lint を実行します。
 
-Astro、sitemap、Vitest は catalog で共有します。TypeScript は各サイトの互換性に合わせて個別に固定し、東葛の独自 ESLint ルールとブログの Oxc 設定は分けています。[配信手順](docs/deployment.md) を参照してください。
+開発ツールの版は `pnpm-workspace.yaml` の catalog に固定します。[検査の共通設定と例外](docs/checks.md)・[配信手順](docs/deployment.md) を参照してください。

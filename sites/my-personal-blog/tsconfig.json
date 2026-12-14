@@ -1,16 +1,8 @@
 {
-  "extends": "astro/tsconfigs/strict",
+  "extends": ["astro/tsconfigs/strict", "../../tsconfig.base.json"],
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"]
     }
-  },
-  "contentMappers": [
-    {
-      "package": "@astrojs/ts-content-mapper",
-      "extensions": [".astro"]
-    }
-  ],
-  "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  }
 }

@@ -1,9 +1,14 @@
 {
   "name": "saku-portfolio",
   "private": true,
+  "devDependencies": {
+    "@astrojs/ts-content-mapper": "catalog:"
+  },
   "packageManager": "pnpm@12.29.0",
   "scripts": {
     "lint": "pnpm -r run lint",
+    "lint:deps": "pnpm -r run lint:deps",
+    "typecheck": "pnpm -r run typecheck",
     "format:check": "pnpm -r run format:check",
     "test": "pnpm -r run test",
     "build": "pnpm -r run build"
