@@ -10,7 +10,7 @@ const hashExtensions = new Set(['.yaml', '.yml', '.toml', '.sh']);
 const slashExtensions = new Set(['.rs', '.pkl', '.jsonc']);
 
 const allowedDirective =
-  /^(?:\/\/\/\s*<reference\b|\/\/\s*@ts-(?:expect-error|ignore|nocheck|check)\b|\/[/*]\s*(?:eslint|oxlint|prettier|oxfmt|biome)-(?:disable|enable|ignore)|\/[/*]\s*(?:@vite-ignore|#__PURE__|@__PURE__|svelte-ignore|c8 ignore|istanbul ignore))/;
+  /^(?:\/\/\/\s*<reference\b|\/\/\s*@ts-(?:expect-error|ignore|nocheck|check)\b|\/[/*]\s*(?:eslint|oxlint|prettier|oxfmt|biome)-(?:disable|enable|ignore)|\/[/*]\s*(?:@vite-ignore|#__PURE__|@__PURE__|svelte-ignore|c8 ignore|istanbul ignore|@vitest-environment\b))/;
 const licenseNotice = /^\/\*!/;
 
 const isAllowed = (text) => licenseNotice.test(text) || allowedDirective.test(text.trim());
@@ -43,7 +43,8 @@ const componentComments = (source) => {
     .replace(/^---\r?\n[\s\S]*?\r?\n---/, (block) => block.replace(/[^\n]/g, ' '))
     .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, (block) => block.replace(/[^\n]/g, ' '));
   for (const match of markup.matchAll(/<!--[\s\S]*?-->|\{\s*\/\*[\s\S]*?\*\/\s*\}/g)) {
-    if (/^\{\s*\/\*!/.test(match[0])) continue;
+    const inner = match[0].replace(/^(?:<!--|\{\s*\/\*)\s*/, '');
+    if (/^\{\s*\/\*!/.test(match[0]) || /^svelte-ignore\b/.test(inner)) continue;
     found.push({ line: lineOf(source, match.index), text: match[0] });
   }
   return found;
