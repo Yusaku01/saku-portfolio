@@ -1,0 +1,221 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Header from '@/pages/_components/Header/Header.astro';
+import Footer from '@/pages/_components/Footer/Footer.astro';
+import Breadcrumb from '@/pages/_components/Breadcrump/Breadcrumb.astro';
+import {
+  getLanguageSwitchHref,
+  getLocaleFromPathname,
+  localeMeta,
+  siteDescription,
+  type Locale,
+} from '../lib/i18n';
+
+interface Props {
+  title: string;
+  description?: string;
+  blogTitle?: string;
+  blogContentLocale?: Locale;
+  robots?: string;
+  locale?: Locale;
+}
+
+const {
+  title,
+  description,
+  blogTitle,
+  blogContentLocale,
+  robots = 'index, follow',
+  locale: localeProp,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const locale = localeProp ?? getLocaleFromPathname(pathname);
+const localizedDescription = description ?? siteDescription[locale];
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const alternateJaUrl = new URL(getLanguageSwitchHref(pathname, 'ja'), Astro.site).toString();
+const alternateEnUrl = new URL(getLanguageSwitchHref(pathname, 'en'), Astro.site).toString();
+const ogpPathname =
+  pathname === '/en' || pathname === '/en/'
+    ? '/'
+    : pathname.startsWith('/en/')
+      ? pathname.slice(3)
+      : pathname;
+
+const basicPageOgpImageNames: Record<string, string> = {
+  '/': 'default',
+  '/blog': 'blog',
+  '/blog/personal': 'blog-personal',
+  '/blog/zenn': 'blog-zenn',
+  '/blog/qiita': 'blog-qiita',
+  '/finds': 'finds',
+  '/profile': 'profile',
+  '/contact': 'contact',
+};
+const articleSlug = pathname.split('/').filter(Boolean).pop() || 'index';
+const articleOgImageUrl =
+  blogContentLocale === 'en'
+    ? `/images/ogp/en/${articleSlug}.png`
+    : `/images/ogp/${articleSlug}.png`;
+const basicPageOgImageName = basicPageOgpImageNames[ogpPathname.replace(/\/+$/, '') || '/'];
+const ogImageUrl = blogTitle
+  ? articleOgImageUrl
+  : `/images/ogp/${basicPageOgImageName ?? 'default'}.png`;
+
+const publicGaMeasurementId = 'G-WPLPNTMQPG';
+---
+
+<!doctype html>
+<html lang={localeMeta[locale].htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta content="email=no,telephone=no,address=no" name="format-detection" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="ja" href={alternateJaUrl} />
+    <link rel="alternate" hreflang="en" href={alternateEnUrl} />
+    <link rel="alternate" hreflang="x-default" href={alternateJaUrl} />
+    <link rel="dns-prefetch" href="https://images.weserv.nl" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.google.com" />
+    <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+    <link rel="preconnect" href="https://images.weserv.nl" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://www.google.com" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://static.cloudflareinsights.com" crossorigin="anonymous" />
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={localizedDescription} />
+    <meta name="robots" content={robots} />
+    <title>{title}</title>
+    <ClientRouter fallback="animate" />
+    <script is:inline data-astro-rerun>
+      (() => {
+        document.documentElement.classList.add('js');
+
+        const STORAGE_KEY = 'theme';
+
+        const resolveTheme = () => {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          if (stored === 'dark' || stored === 'light') {
+            return stored;
+          }
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        };
+
+        const applyTheme = (theme = resolveTheme()) => {
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          localStorage.setItem(STORAGE_KEY, theme);
+          window.dispatchEvent(new Event('themechange'));
+        };
+
+        if (!window.__astroThemeSync) {
+          document.addEventListener('astro:before-swap', (event) => {
+            const theme = resolveTheme();
+            event.newDocument.documentElement.classList.add('js');
+            event.newDocument.documentElement.classList.toggle('dark', theme === 'dark');
+          });
+
+          document.addEventListener('astro:after-swap', () => {
+            applyTheme();
+          });
+
+          window.__astroThemeSync = true;
+        }
+
+        applyTheme();
+      })();
+    </script>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={localizedDescription} />
+    <meta property="og:type" content={blogTitle ? 'article' : 'website'} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(ogImageUrl, Astro.site).toString()} />
+    <meta property="og:site_name" content="SAKUSPACE" />
+    <meta property="og:locale" content={localeMeta[locale].ogLocale} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={localizedDescription} />
+    <meta name="twitter:image" content={new URL(ogImageUrl, Astro.site).toString()} />
+    <meta name="twitter:site" content="@sakuspace" />
+
+    <Font cssVariable="--font-zen-kaku-gothic-new" preload={[{ weight: 700 }]} />
+
+    <script is:inline define:vars={{ publicGaMeasurementId }} data-astro-rerun>
+      (() => {
+        if (location.hostname !== 'saku-space.com' || window.__sakuAnalyticsInitialized) return;
+
+        window.__sakuAnalyticsInitialized = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', publicGaMeasurementId, { send_page_view: false });
+
+        let lastTrackedUrl;
+        const trackPageView = () => {
+          const url = location.href;
+          if (url === lastTrackedUrl) return;
+
+          lastTrackedUrl = url;
+          window.gtag('event', 'page_view', {
+            page_title: document.title,
+            page_location: url,
+          });
+        };
+        trackPageView();
+        document.addEventListener('astro:page-load', trackPageView);
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + publicGaMeasurementId;
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <slot name="head" />
+  </head>
+
+  <body class="site-body">
+    <Header locale={locale} />
+    <main class="site-main">
+      <slot />
+    </main>
+    <Breadcrumb blogTitle={blogTitle} locale={locale} />
+    <Footer locale={locale} />
+  </body>
+</html>
+
+<style>
+  .site-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: rgb(31 41 55);
+    overscroll-behavior: none;
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .site-main {
+    flex-grow: 1;
+    background-color: rgb(243 244 246);
+  }
+
+  :global(html.dark) .site-body {
+    color: rgb(243 244 246);
+  }
+
+  :global(html.dark) .site-main {
+    background-color: rgb(31 41 55);
+  }
+</style>

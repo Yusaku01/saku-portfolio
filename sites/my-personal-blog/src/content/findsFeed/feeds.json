@@ -1,0 +1,121 @@
+{
+  "feeds": [
+    {
+      "name": "Astro Blog",
+      "nameUrl": "https://astro.build/blog",
+      "url": "https://astro.build/rss.xml",
+      "description": "Astro公式のアップデートやベストプラクティスブログ",
+      "tags": ["Astro", "Frontend"],
+      "enabled": true
+    },
+    {
+      "name": "Zenn Frontend Topics",
+      "nameUrl": "https://zenn.dev/topics/frontend",
+      "url": "https://zenn.dev/topics/frontend/feed",
+      "description": "フロントエンド周辺の日本語記事まとめ",
+      "tags": ["Frontend", "Japan"],
+      "enabled": true
+    },
+    {
+      "name": "CSS-Tricks",
+      "nameUrl": "https://css-tricks.com/",
+      "url": "https://css-tricks.com/feed/",
+      "description": "UI改善やCSSテクニックの参考用",
+      "tags": ["CSS", "Design"],
+      "enabled": false
+    },
+    {
+      "name": "maguro.dev",
+      "nameUrl": "https://maguro.dev/",
+      "url": "https://maguro.dev/rss.xml",
+      "description": "maguroさんの個人ブログ",
+      "tags": ["Tech", "CS", "Development"],
+      "enabled": true
+    },
+    {
+      "name": "blog.naito.dev",
+      "nameUrl": "https://blog.naito.dev",
+      "url": "https://blog.naito.dev/feed.xml",
+      "description": "ナイトウさんの個人ブログ",
+      "tags": ["Tech", "Frontend", "Development"],
+      "enabled": true
+    },
+    {
+      "name": "kouno.log",
+      "nameUrl": "https://kouno-log.pages.dev/",
+      "url": "https://kouno-log.pages.dev/feed.xml",
+      "description": "kounoさんの個人ブログ",
+      "tags": ["Tech", "Development"],
+      "enabled": true
+    },
+    {
+      "name": "Frontend Focus",
+      "nameUrl": "https://frontendfoc.us/",
+      "url": "https://frontendfoc.us/rss/",
+      "description": "Weekly frontend newsletter",
+      "tags": ["Frontend", "Newsletter"],
+      "enabled": true
+    },
+    {
+      "name": "Meyerweb",
+      "nameUrl": "https://meyerweb.com/eric/thoughts/",
+      "url": "https://meyerweb.com/eric/thoughts/feed/",
+      "description": "Eric Meyer blog",
+      "tags": ["CSS", "Accessibility", "Frontend"],
+      "enabled": true
+    },
+    {
+      "name": "Jay Freestone",
+      "nameUrl": "https://www.jayfreestone.com/",
+      "url": "https://www.jayfreestone.com/rss.xml",
+      "description": "Web development blog",
+      "tags": ["Frontend", "TypeScript", "Web"],
+      "enabled": true
+    },
+    {
+      "name": "Chris Coyier",
+      "nameUrl": "https://chriscoyier.net/",
+      "url": "https://chriscoyier.net/feed/",
+      "description": "Web design and frontend blog",
+      "tags": ["Frontend", "CSS", "Web"],
+      "enabled": true
+    },
+    {
+      "name": "TypeScript Blog",
+      "nameUrl": "https://devblogs.microsoft.com/typescript/",
+      "url": "https://devblogs.microsoft.com/typescript/feed/",
+      "description": "Microsoft TypeScriptチーム公式のリリース・設計・移行情報ブログ",
+      "tags": ["TypeScript", "JavaScript", "Frontend"],
+      "enabled": true
+    },
+    {
+      "name": "Terence Eden",
+      "nameUrl": "https://shkspr.mobi/blog/",
+      "url": "https://shkspr.mobi/blog/feed",
+      "description": "Web標準・UX・アクセシビリティ・技術運用を扱うTerence Edenさんのブログ",
+      "tags": ["Web", "UX", "Accessibility"],
+      "name": "Josh W. Comeau",
+      "nameUrl": "https://www.joshwcomeau.com/",
+      "url": "https://www.joshwcomeau.com/rss.xml",
+      "description": "CSS・React・アニメーション・Web UIを実践的に解説する個人ブログ",
+      "tags": ["CSS", "React", "UI"],
+      "enabled": true
+    },
+    {
+      "name": "Chrome for Developers Blog",
+      "nameUrl": "https://developer.chrome.com/blog",
+      "url": "https://developer.chrome.com/static/blog/feed.xml",
+      "description": "Chrome公式のWeb Platform・DevTools・CSS・ブラウザAPI更新ブログ",
+      "tags": ["Chrome", "Web Platform", "Frontend"],
+      "enabled": true
+    },
+    {
+      "name": "Pawel Grzybek",
+      "nameUrl": "https://pawelgrzybek.com/",
+      "url": "https://pawelgrzybek.com/feed.xml",
+      "description": "JavaScript・Web標準・開発ツールを扱う個人ブログ",
+      "tags": ["JavaScript", "Web Standards", "Development"],
+      "enabled": true
+    }
+  ]
+}

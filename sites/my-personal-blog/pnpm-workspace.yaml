@@ -1,0 +1,57 @@
+packages:
+  - .
+
+minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - 'typescript@7.1.1-rc'
+  - '@typescript/typescript-*@7.1.1-rc'
+  - '@astrojs/cloudflare@15.0.0'
+  - '@astrojs/internal-helpers@0.14.0'
+  - '@astrojs/markdown-satteri@0.5.0'
+  - '@astrojs/runtime@0.1.4'
+  - '@astrojs/vite-plugin-astro@0.1.6'
+  - '@cloudflare/build-output-utils@1.0.2'
+  - '@cloudflare/config@1.1.1'
+  - '@cloudflare/runtime-types@1.0.3'
+  - '@cloudflare/vite-plugin@2.0.3'
+  - '@cloudflare/workerd-darwin-64@1.20261208.1'
+  - '@cloudflare/workerd-darwin-arm64@1.20261208.1'
+  - '@cloudflare/workerd-linux-64@1.20261208.1'
+  - '@cloudflare/workerd-linux-arm64@1.20261208.1'
+  - '@cloudflare/workerd-windows-64@1.20261208.1'
+  - '@cloudflare/workers-types@5.20261208.1'
+  - 'astro@7.5.1'
+  - 'miniflare@5.20261208.1'
+  - 'workerd@1.20261208.1'
+saveExact: true
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: false
+
+overrides:
+  'strip-ansi': '6.0.1'
+  'lodash': '4.18.1'
+  'yaml-language-server>ajv': '8.18.0'
+  'ajv>fast-uri': '3.1.9'
+  'express-rate-limit>ip-address': '10.3.1'
+  'miniflare>undici': '7.30.1'
+  'unifont>undici': '8.13.1'
+  'source-map-js': '1.2.2'
+  '@astrojs/rss>zod': '4.6.7'
+  '@shuding/opentype.js>fflate': '0.7.5'
+  'satori>fflate': '0.7.5'
+  '@astrojs/rss>fast-xml-parser': '5.12.0'
+  'minimatch@>=10.0.0 <11.0.1': '11.0.1'
+  'textlint>glob': '14.0.2'
+  'postcss>nanoid': '3.3.18'
+  'vite>postcss': '8.5.23'
+  'picomatch@<2.3.2': '2.3.2'
+  'budoux@0.8.4>google-artifactregistry-auth': '-'
+  'js-yaml@<3.15.2': '3.15.2'
+  'js-yaml@>=4.0.0 <4.3.2': '4.3.2'
+  'brace-expansion@<1.1.21': '1.1.21'
+  'brace-expansion@>=4.0.0 <5.0.12': '5.0.12'
+  '@modelcontextprotocol/sdk@1.29.0>@hono/node-server': '-'
+  '@modelcontextprotocol/sdk@1.29.0>hono': '4.12.34'

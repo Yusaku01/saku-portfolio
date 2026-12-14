@@ -1,0 +1,43 @@
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+.pnpm-store/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# cache
+hk.local.pkl
+.astro-cache/
+.astro-v6-cache/
+.wrangler/
+.cloudflare/
+
+# environment variables
+.env
+.env.local
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# windsurf rules
+.windsurfrules
+
+# meta-info
+meta-info.md
+
+# blog
+src/content/blog/_*
+src/content/blog/**/_*
