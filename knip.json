@@ -7,7 +7,7 @@
   },
   "workspaces": {
     "sites/toukatsu-yumeguri": {
-      "ignoreDependencies": ["wrangler"]
+      "entry": ["cloudflare.config.ts"]
     },
     "sites/my-personal-blog": {
       "entry": ["cloudflare.config.ts"],

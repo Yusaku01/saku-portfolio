@@ -6,7 +6,7 @@
 
 - oxlint はルートの `.oxlintrc.json` を基準にし、警告も失敗とします。oxfmt は親ディレクトリの `.oxfmtrc.json` を使います。`astro: true` でテンプレートも整形します。除外パスは設定ファイルからの相対指定です。ブログの記事・プロフィール・スキル・環境メモ・SQL は従来どおり整形対象外です。
 - 型検査は `astro sync` で型を生成し、`tsc --noEmit --runExternalCode` で `.astro` も検査します。ブログで使っていた TypeScript 7.1.1-rc に統一しました。`astro check` の代わりに、`tsconfig.base.json` から解決する `@astrojs/ts-content-mapper` をルートに置きます。Astro の strict 設定は各サイトの Astro から読み、ブログの `@/*` と東葛の Vitest グローバル型だけを個別に指定します。
-- Knip は `knip.json` でワークスペースを分け、未使用ファイル・エクスポート・型を警告として表示します。東葛の wrangler は配信コマンドから使用するため、未使用依存の判定から除外します。
+- Knip は `knip.json` でワークスペースを分け、未使用ファイル・エクスポート・型を警告として表示します。両サイトとも `cloudflare.config.ts` を入口に含めます。
 
 ## サイト固有の検査
 

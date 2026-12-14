@@ -12,7 +12,6 @@
     "sites/my-personal-blog/.agents/skills/modern-web-guidance/**",
     "sites/my-personal-blog/environment.md",
     "sites/my-personal-blog/migrations/*.sql",
-    "sites/toukatsu-yumeguri/wrangler.jsonc",
     "pnpm-lock.yaml"
   ]
 }
