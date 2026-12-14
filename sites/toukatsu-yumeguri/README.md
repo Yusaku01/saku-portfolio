@@ -15,7 +15,7 @@
 - Astro Content Collection + JSON
 - Cloudflare Workers Static Assets
 - Vitest
-- Prettier / ESLint
+- Oxfmt / Oxlint（Astro のテンプレート検査とページ配置の規約は ESLint）
 
 ## 開発
 
