@@ -1,9 +1,14 @@
 import { defineConfig, fontProviders } from 'astro/config';
+import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://toukatsu-yumeguri.sakuspace.workers.dev',
   output: 'static',
+  adapter: cloudflare({
+    imageService: 'compile',
+    prerenderEnvironment: 'node',
+  }),
   cacheDir: '.astro-cache',
   integrations: [sitemap()],
   prefetch: {

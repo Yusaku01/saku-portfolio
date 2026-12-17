@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "pnpm run typecheck && astro build",
+    "build": "pnpm run typecheck && cf build",
     "preview": "astro preview",
     "check": "pnpm run typecheck",
     "lint": "oxlint --deny-warnings && eslint .",
@@ -17,6 +17,7 @@
     "lint:deps": "knip --directory ../.. --workspace sites/toukatsu-yumeguri"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "15.0.0",
     "@astrojs/sitemap": "catalog:",
     "astro": "catalog:",
     "leaflet": "1.9.4",
@@ -27,6 +28,7 @@
     "@babel/eslint-parser": "8.1.5",
     "@types/leaflet": "1.9.23",
     "@types/node": "catalog:",
+    "cf": "1.1.0",
     "eslint": "10.16.0",
     "eslint-plugin-astro": "3.2.3",
     "globals": "17.15.0",
@@ -34,7 +36,6 @@
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:",
-    "wrangler": "4.171.1"
+    "vitest": "catalog:"
   }
 }

@@ -1,12 +1,3 @@
-type StaticAssets = {
-  fetch(request: Request): Promise<Response>;
-};
-
-type Env = {
-  ASSETS: StaticAssets;
-};
-
-const CSP_REPORT_PATH = '/csp-report';
 const MAX_REPORT_BYTES = 16 * 1024;
 const ACCEPTED_CONTENT_TYPES = new Set(['application/csp-report', 'application/reports+json']);
 
@@ -123,7 +114,7 @@ const logCspReport = (request: Request, report: unknown) => {
   );
 };
 
-const handleCspReport = async (request: Request) => {
+export const handleCspReport = async (request: Request) => {
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 204 });
   }
@@ -156,16 +147,4 @@ const handleCspReport = async (request: Request) => {
   logCspReport(request, reportBody.data);
 
   return new Response(null, { status: 204 });
-};
-
-export default {
-  fetch(request: Request, env: Env) {
-    const url = new URL(request.url);
-
-    if (url.pathname === CSP_REPORT_PATH) {
-      return handleCspReport(request);
-    }
-
-    return env.ASSETS.fetch(request);
-  },
 };
