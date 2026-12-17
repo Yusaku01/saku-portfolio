@@ -6,6 +6,9 @@
     "types": "warn"
   },
   "workspaces": {
+    "sites/toukatsu-yumeguri": {
+      "ignoreDependencies": ["wrangler"]
+    },
     "sites/my-personal-blog": {
       "entry": ["cloudflare.config.ts"],
       "ignoreDependencies": [

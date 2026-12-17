@@ -4,7 +4,10 @@ on:
   push:
     branches: [main, master, develop, feature/**]
     paths:
-      - 'sites/my-personal-blog/**'
+      - 'sites/**'
+      - '.ox*.json'
+      - 'tsconfig.base.json'
+      - 'knip.json'
       - 'package.json'
       - 'pnpm-workspace.yaml'
       - 'pnpm-lock.yaml'
@@ -13,7 +16,10 @@ on:
       - '.github/workflows/lint-format.yml'
   pull_request:
     paths:
-      - 'sites/my-personal-blog/**'
+      - 'sites/**'
+      - '.ox*.json'
+      - 'tsconfig.base.json'
+      - 'knip.json'
       - 'package.json'
       - 'pnpm-workspace.yaml'
       - 'pnpm-lock.yaml'
@@ -160,3 +166,11 @@ jobs:
           commit_message: 'docs: add lint/format report for ${{ github.sha }} [skip ci]'
           branch: ${{ github.head_ref || github.ref_name }}
           file_pattern: docs/lint-report-*.md
+
+      - name: Check both sites
+        working-directory: .
+        run: |
+          pnpm run lint
+          pnpm run format:check
+          pnpm run typecheck
+          pnpm run lint:deps

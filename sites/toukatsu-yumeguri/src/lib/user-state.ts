@@ -1,11 +1,11 @@
-import { z } from "zod";
+import { z } from 'zod';
 
-import { featureFilterIds, type FeatureFilterId } from "./filters";
+import { featureFilterIds, type FeatureFilterId } from './filters';
 
 export const USER_STATE_SCHEMA_VERSION = 1;
-export const USER_STATE_STORAGE_KEY = "toukatsu-yumeguri:user-state:v1";
+export const USER_STATE_STORAGE_KEY = 'toukatsu-yumeguri:user-state:v1';
 
-export type YumeguriSortMode = "default" | "nearby";
+export type YumeguriSortMode = 'default' | 'nearby';
 
 export type UserStateVisitedEntry = {
   value: boolean;
@@ -19,7 +19,7 @@ export type UserStateInterestedEntry = {
 };
 
 export type UserStateStampEntry = {
-  state: "pending" | "revealed";
+  state: 'pending' | 'revealed';
   earnedAt: string;
   revealedAt?: string;
   updatedAt: string;
@@ -54,16 +54,11 @@ export type YumeguriUserState = {
   ui?: UserStateUi;
 };
 
-export type UserStateStorage = Pick<
-  Storage,
-  "getItem" | "setItem" | "removeItem"
->;
+export type UserStateStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 const isoTimestampSchema = z.iso.datetime();
 
-const featureFilterIdSchema = z.enum(
-  featureFilterIds as [FeatureFilterId, ...FeatureFilterId[]],
-);
+const featureFilterIdSchema = z.enum(featureFilterIds as [FeatureFilterId, ...FeatureFilterId[]]);
 
 const visitedEntrySchema = z.object({
   value: z.boolean(),
@@ -77,7 +72,7 @@ const interestedEntrySchema = z.object({
 });
 
 const stampEntrySchema = z.object({
-  state: z.enum(["pending", "revealed"]),
+  state: z.enum(['pending', 'revealed']),
   earnedAt: isoTimestampSchema,
   revealedAt: isoTimestampSchema.optional(),
   updatedAt: isoTimestampSchema,
@@ -86,7 +81,7 @@ const stampEntrySchema = z.object({
 const lastFiltersSchema = z.object({
   citySlug: z.string().optional(),
   featureIds: z.array(featureFilterIdSchema).optional(),
-  sortMode: z.enum(["default", "nearby"]).optional(),
+  sortMode: z.enum(['default', 'nearby']).optional(),
   updatedAt: isoTimestampSchema,
 });
 
@@ -115,18 +110,16 @@ export const userStateSchema = z.object({
 const getNowIso = (): string => new Date().toISOString();
 
 const createDeviceId = (): string => {
-  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
     return crypto.randomUUID();
   }
 
-  return `device-${Date.now().toString(36)}-${Math.random()
-    .toString(36)
-    .slice(2)}`;
+  return `device-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 };
 
 export const createEmptyUserState = (
   now = getNowIso(),
-  deviceId = createDeviceId(),
+  deviceId = createDeviceId()
 ): YumeguriUserState => ({
   schemaVersion: USER_STATE_SCHEMA_VERSION,
   deviceId,
@@ -137,9 +130,7 @@ export const createEmptyUserState = (
   stamps: {},
 });
 
-export const parseUserState = (
-  rawValue: string | null,
-): YumeguriUserState | undefined => {
+export const parseUserState = (rawValue: string | null): YumeguriUserState | undefined => {
   if (!rawValue) return undefined;
 
   try {
@@ -156,7 +147,7 @@ export const serializeUserState = (state: YumeguriUserState): string =>
   JSON.stringify(userStateSchema.parse(state));
 
 const getBrowserStorage = (): UserStateStorage | undefined => {
-  if (typeof window === "undefined") return undefined;
+  if (typeof window === 'undefined') return undefined;
 
   try {
     return window.localStorage;
@@ -165,9 +156,7 @@ const getBrowserStorage = (): UserStateStorage | undefined => {
   }
 };
 
-export const loadUserState = (
-  storage = getBrowserStorage(),
-): YumeguriUserState => {
+export const loadUserState = (storage = getBrowserStorage()): YumeguriUserState => {
   let storedValue: string | null;
 
   try {
@@ -181,10 +170,7 @@ export const loadUserState = (
   return storedState ?? createEmptyUserState();
 };
 
-export const saveUserState = (
-  state: YumeguriUserState,
-  storage = getBrowserStorage(),
-): boolean => {
+export const saveUserState = (state: YumeguriUserState, storage = getBrowserStorage()): boolean => {
   if (!storage) return false;
 
   try {
@@ -217,14 +203,14 @@ export const clearUserState = (storage = getBrowserStorage()): boolean => {
 export const markSpaVisited = (
   state: YumeguriUserState,
   spaId: string,
-  now = getNowIso(),
+  now = getNowIso()
 ): YumeguriUserState => setSpaVisited(state, spaId, true, now);
 
 export const setSpaVisited = (
   state: YumeguriUserState,
   spaId: string,
   value: boolean,
-  now = getNowIso(),
+  now = getNowIso()
 ): YumeguriUserState => {
   const currentEntry = state.visited[spaId];
 
@@ -246,7 +232,7 @@ export const setSpaInterested = (
   state: YumeguriUserState,
   spaId: string,
   value: boolean,
-  now = getNowIso(),
+  now = getNowIso()
 ): YumeguriUserState => ({
   ...state,
   updatedAt: now,
@@ -262,7 +248,7 @@ export const setSpaInterested = (
 export const earnStamp = (
   state: YumeguriUserState,
   stampId: string,
-  now = getNowIso(),
+  now = getNowIso()
 ): YumeguriUserState => {
   if (state.stamps[stampId]) return state;
 
@@ -272,7 +258,7 @@ export const earnStamp = (
     stamps: {
       ...state.stamps,
       [stampId]: {
-        state: "pending",
+        state: 'pending',
         earnedAt: now,
         updatedAt: now,
       },
@@ -283,10 +269,10 @@ export const earnStamp = (
 export const revealStamp = (
   state: YumeguriUserState,
   stampId: string,
-  now = getNowIso(),
+  now = getNowIso()
 ): YumeguriUserState => {
   const currentStamp = state.stamps[stampId];
-  if (!currentStamp || currentStamp.state === "revealed") return state;
+  if (!currentStamp || currentStamp.state === 'revealed') return state;
 
   return {
     ...state,
@@ -295,7 +281,7 @@ export const revealStamp = (
       ...state.stamps,
       [stampId]: {
         ...currentStamp,
-        state: "revealed",
+        state: 'revealed',
         revealedAt: now,
         updatedAt: now,
       },
@@ -305,8 +291,8 @@ export const revealStamp = (
 
 export const setLastFilters = (
   state: YumeguriUserState,
-  filters: Omit<UserStateLastFilters, "updatedAt">,
-  now = getNowIso(),
+  filters: Omit<UserStateLastFilters, 'updatedAt'>,
+  now = getNowIso()
 ): YumeguriUserState => ({
   ...state,
   updatedAt: now,
@@ -321,7 +307,7 @@ export const shouldShowMapProgressToast = (state: YumeguriUserState): boolean =>
 
 export const markMapProgressToastShown = (
   state: YumeguriUserState,
-  now = getNowIso(),
+  now = getNowIso()
 ): YumeguriUserState => ({
   ...state,
   updatedAt: now,
@@ -337,7 +323,7 @@ export const markMapProgressToastShown = (
 
 export const dismissMapProgressToast = (
   state: YumeguriUserState,
-  now = getNowIso(),
+  now = getNowIso()
 ): YumeguriUserState => ({
   ...state,
   updatedAt: now,
@@ -352,21 +338,19 @@ export const dismissMapProgressToast = (
   },
 });
 
-const compareIso = (a: string, b: string): number =>
-  new Date(a).getTime() - new Date(b).getTime();
+const compareIso = (a: string, b: string): number => new Date(a).getTime() - new Date(b).getTime();
 
 const getNewerEntry = <Entry extends { updatedAt: string }>(
   currentEntry: Entry | undefined,
-  incomingEntry: Entry,
+  incomingEntry: Entry
 ): Entry =>
-  !currentEntry ||
-  compareIso(currentEntry.updatedAt, incomingEntry.updatedAt) < 0
+  !currentEntry || compareIso(currentEntry.updatedAt, incomingEntry.updatedAt) < 0
     ? incomingEntry
     : currentEntry;
 
 const mergeTimestampedRecords = <Entry extends { updatedAt: string }>(
   currentRecord: Record<string, Entry>,
-  incomingRecord: Record<string, Entry>,
+  incomingRecord: Record<string, Entry>
 ): Record<string, Entry> => {
   const mergedRecord = { ...currentRecord };
 
@@ -379,15 +363,13 @@ const mergeTimestampedRecords = <Entry extends { updatedAt: string }>(
 
 const mergeStampEntry = (
   currentStamp: UserStateStampEntry | undefined,
-  incomingStamp: UserStateStampEntry,
+  incomingStamp: UserStateStampEntry
 ): UserStateStampEntry => {
   if (!currentStamp) return incomingStamp;
 
-  if (currentStamp.state === "revealed" || incomingStamp.state === "revealed") {
-    const revealedStamp =
-      currentStamp.state === "revealed" ? currentStamp : incomingStamp;
-    const otherStamp =
-      currentStamp.state === "revealed" ? incomingStamp : currentStamp;
+  if (currentStamp.state === 'revealed' || incomingStamp.state === 'revealed') {
+    const revealedStamp = currentStamp.state === 'revealed' ? currentStamp : incomingStamp;
+    const otherStamp = currentStamp.state === 'revealed' ? incomingStamp : currentStamp;
 
     return {
       ...revealedStamp,
@@ -407,15 +389,12 @@ const mergeStampEntry = (
 
 const mergeStampRecords = (
   currentRecord: Record<string, UserStateStampEntry>,
-  incomingRecord: Record<string, UserStateStampEntry>,
+  incomingRecord: Record<string, UserStateStampEntry>
 ): Record<string, UserStateStampEntry> => {
   const mergedRecord = { ...currentRecord };
 
   Object.entries(incomingRecord).forEach(([stampId, incomingStamp]) => {
-    mergedRecord[stampId] = mergeStampEntry(
-      mergedRecord[stampId],
-      incomingStamp,
-    );
+    mergedRecord[stampId] = mergeStampEntry(mergedRecord[stampId], incomingStamp);
   });
 
   return mergedRecord;
@@ -423,7 +402,7 @@ const mergeStampRecords = (
 
 const mergeUiStates = (
   currentUi: UserStateUi | undefined,
-  incomingUi: UserStateUi | undefined,
+  incomingUi: UserStateUi | undefined
 ): UserStateUi | undefined => {
   if (!currentUi) return incomingUi;
   if (!incomingUi) return currentUi;
@@ -439,7 +418,7 @@ const mergeUiStates = (
 export const mergeUserStates = (
   currentState: YumeguriUserState,
   incomingState: YumeguriUserState,
-  now = getNowIso(),
+  now = getNowIso()
 ): YumeguriUserState => {
   const currentLastFilters = currentState.lastFilters;
   const incomingLastFilters = incomingState.lastFilters;
@@ -451,14 +430,8 @@ export const mergeUserStates = (
         ? currentState.createdAt
         : incomingState.createdAt,
     updatedAt: now,
-    visited: mergeTimestampedRecords(
-      currentState.visited,
-      incomingState.visited,
-    ),
-    interested: mergeTimestampedRecords(
-      currentState.interested,
-      incomingState.interested,
-    ),
+    visited: mergeTimestampedRecords(currentState.visited, incomingState.visited),
+    interested: mergeTimestampedRecords(currentState.interested, incomingState.interested),
     stamps: mergeStampRecords(currentState.stamps, incomingState.stamps),
     lastFilters:
       currentLastFilters && incomingLastFilters

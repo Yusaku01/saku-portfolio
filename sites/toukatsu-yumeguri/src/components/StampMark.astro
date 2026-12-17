@@ -4,32 +4,32 @@ type Props = {
   mainText?: string;
   subText?: string;
   dateText?: string;
-  position?: "card" | "sheet" | "title" | "overlay";
+  position?: 'card' | 'sheet' | 'title' | 'overlay';
   hidden?: boolean;
 };
 
 const {
   spaId,
-  mainText = "湯巡り済み",
-  subText = "東葛湯巡り",
-  dateText = "",
-  position = "card",
+  mainText = '湯巡り済み',
+  subText = '東葛湯巡り',
+  dateText = '',
+  position = 'card',
   hidden = true,
 } = Astro.props;
-const isReviewTrigger = position === "title";
-const RootTag = isReviewTrigger ? "button" : "span";
-const hiddenState = hidden ? "true" : "false";
+const isReviewTrigger = position === 'title';
+const RootTag = isReviewTrigger ? 'button' : 'span';
+const hiddenState = hidden ? 'true' : 'false';
 ---
 
 <RootTag
-  class:list={["prototype-stamp-mark", `prototype-stamp-mark--${position}`]}
+  class:list={['prototype-stamp-mark', `prototype-stamp-mark--${position}`]}
   data-yumeguri-stamp
-  data-yumeguri-stamp-review={isReviewTrigger ? "" : undefined}
+  data-yumeguri-stamp-review={isReviewTrigger ? '' : undefined}
   data-spa-id={spaId}
   data-stamp-main={mainText}
   data-stamp-sub={subText}
   data-stamp-position={position}
-  type={isReviewTrigger ? "button" : undefined}
+  type={isReviewTrigger ? 'button' : undefined}
   hidden={hidden}
   aria-hidden={hiddenState}
   aria-label={isReviewTrigger ? `${mainText}スタンプを拡大表示` : undefined}
@@ -40,13 +40,15 @@ const hiddenState = hidden ? "true" : "false";
       fill="none"
       stroke="currentColor"
       stroke-width="7"
-      stroke-linecap="round"></path>
+      stroke-linecap="round"
+    ></path>
     <path
       d="M48 82c16-15-6-24 8-40 7-8 3-15-3-25"
       fill="none"
       stroke="currentColor"
       stroke-width="6"
-      stroke-linecap="round"></path>
+      stroke-linecap="round"
+    ></path>
   </svg>
   <svg
     class="prototype-stamp-svg"
@@ -67,13 +69,15 @@ const hiddenState = hidden ? "true" : "false";
           baseFrequency="0.064"
           numOctaves="4"
           seed="7"
-          result="noise"></feTurbulence>
+          result="noise"
+        ></feTurbulence>
         <feDisplacementMap
           in="SourceGraphic"
           in2="noise"
           scale="2.25"
           xChannelSelector="R"
-          yChannelSelector="G"></feDisplacementMap>
+          yChannelSelector="G"
+        ></feDisplacementMap>
       </filter>
       <mask
         id={`stamp-distress-${spaId}-${position}`}
@@ -104,12 +108,14 @@ const hiddenState = hidden ? "true" : "false";
             d="M28 57c12 3 22-4 34 0M91 54c18-4 28 5 41 1M37 101c22-3 36 5 54 1M65 112c18-5 35 3 51-1"
             fill="none"
             stroke-width="3.4"
-            opacity="0.66"></path>
+            opacity="0.66"
+          ></path>
           <path
             d="M27 134c22 5 39-6 59-1M80 30c22 5 35-4 51 1M45 78c17 4 35-4 52 0"
             fill="none"
             stroke-width="2.4"
-            opacity="0.68"></path>
+            opacity="0.68"
+          ></path>
         </g>
       </mask>
     </defs>
@@ -130,7 +136,8 @@ const hiddenState = hidden ? "true" : "false";
         cy="80"
         r="56"
         fill="currentColor"
-        stroke="none"></circle>
+        stroke="none"
+      ></circle>
       <image
         class="prototype-stamp-watermark"
         href="/stamp-watermark.svg"
@@ -148,8 +155,10 @@ const hiddenState = hidden ? "true" : "false";
         fill="#fffaf4"
         stroke="none"
         text-anchor="middle"
-        data-yumeguri-stamp-date>{dateText}</text
+        data-yumeguri-stamp-date
       >
+        {dateText}
+      </text>
       <text
         class="prototype-stamp-main"
         x="80"
@@ -157,8 +166,10 @@ const hiddenState = hidden ? "true" : "false";
         fill="#fffaf4"
         stroke="none"
         text-anchor="middle"
-        data-yumeguri-stamp-main>{mainText}</text
+        data-yumeguri-stamp-main
       >
+        {mainText}
+      </text>
       <text
         class="prototype-stamp-sub"
         x="80"
@@ -166,8 +177,10 @@ const hiddenState = hidden ? "true" : "false";
         fill="#fffaf4"
         stroke="none"
         text-anchor="middle"
-        data-yumeguri-stamp-sub>{subText}</text
+        data-yumeguri-stamp-sub
       >
+        {subText}
+      </text>
     </g>
   </svg>
 </RootTag>

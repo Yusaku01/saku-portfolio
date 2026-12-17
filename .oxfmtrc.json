@@ -1,0 +1,18 @@
+{
+  "semi": true,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "printWidth": 100,
+  "astro": true,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "sites/my-personal-blog/src/content/blog/**",
+    "sites/my-personal-blog/src/content/profile/**",
+    "sites/my-personal-blog/.agents/skills/modern-web-guidance/**",
+    "sites/my-personal-blog/environment.md",
+    "sites/my-personal-blog/migrations/*.sql",
+    "sites/toukatsu-yumeguri/wrangler.jsonc",
+    "pnpm-lock.yaml"
+  ]
+}

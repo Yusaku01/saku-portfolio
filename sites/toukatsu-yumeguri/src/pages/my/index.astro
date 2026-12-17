@@ -1,14 +1,14 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PlaceSheet from "../../components/PlaceSheet.astro";
-import { getCityCounts, getSpas } from "../../lib/spas";
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlaceSheet from '../../components/PlaceSheet.astro';
+import { getCityCounts, getSpas } from '../../lib/spas';
 
 const spas = await getSpas();
 const cityCounts = getCityCounts(spas);
 const totalSpaCount = spas.length;
-const pageTitle = "マイページ";
+const pageTitle = 'マイページ';
 const pageDescription =
-  "東葛湯めぐりマップで記録した行った施設、気になる施設、地域別の湯めぐり進捗を確認できます。";
+  '東葛湯めぐりマップで記録した行った施設、気になる施設、地域別の湯めぐり進捗を確認できます。';
 ---
 
 <BaseLayout
@@ -26,12 +26,7 @@ const pageDescription =
     data-spas={JSON.stringify(spas)}
   >
     <header class="prototype-header" aria-label="サイトナビゲーション">
-      <a
-        class="prototype-brand"
-        href="/"
-        aria-label="東葛湯めぐりマップ"
-        data-astro-reload
-      >
+      <a class="prototype-brand" href="/" aria-label="東葛湯めぐりマップ" data-astro-reload>
         <span class="prototype-brand-pin-shell" aria-hidden="true">
           <span class="prototype-brand-pin"></span>
         </span>
@@ -39,14 +34,17 @@ const pageDescription =
       </a>
       <details class="prototype-menu">
         <summary>
-          <span class="prototype-icon prototype-icon--menu" aria-hidden="true"
-          ></span>
+          <span class="prototype-icon prototype-icon--menu" aria-hidden="true"></span>
           <span>MENU</span>
         </summary>
         <nav aria-label="サイトメニュー">
-          <a href="/" data-astro-reload>地図</a>
+          <a href="/" data-astro-reload>
+            地図
+          </a>
           <a href="/list/">一覧</a>
-          <a href="/my/" aria-current="page">マイページ</a>
+          <a href="/my/" aria-current="page">
+            マイページ
+          </a>
           <a href="/terms/">利用規約</a>
         </nav>
       </details>
@@ -64,22 +62,11 @@ const pageDescription =
           <p>
             記録はこの端末のブラウザに保存されます。行った施設、気になる施設、スタンプ、進捗はいつでも削除でき、ブラウザデータを削除した場合も破棄されます。
           </p>
-          <button
-            class="prototype-reset-button"
-            type="button"
-            data-yumeguri-reset-state
-          >
-            <span
-              class="prototype-icon prototype-icon--trash"
-              aria-hidden="true"></span>
+          <button class="prototype-reset-button" type="button" data-yumeguri-reset-state>
+            <span class="prototype-icon prototype-icon--trash" aria-hidden="true"></span>
             <span>記録をリセット</span>
           </button>
-          <p
-            class="prototype-reset-status"
-            data-yumeguri-reset-status
-            aria-live="polite"
-          >
-          </p>
+          <p class="prototype-reset-status" data-yumeguri-reset-status aria-live="polite"></p>
         </div>
       </section>
 
@@ -91,9 +78,7 @@ const pageDescription =
           aria-label="全体の湯めぐり進捗"
         >
           <div class="prototype-progress-card-head">
-            <span
-              class="prototype-icon prototype-icon--badge"
-              aria-hidden="true"></span>
+            <span class="prototype-icon prototype-icon--badge" aria-hidden="true"></span>
             <div>
               <h3 data-yumeguri-row-title>東葛 0/{totalSpaCount}</h3>
             </div>
@@ -101,7 +86,9 @@ const pageDescription =
           <div class="prototype-progress-meter" aria-hidden="true">
             <span data-yumeguri-row-bar></span>
           </div>
-          <p class="prototype-progress-note" data-yumeguri-row-copy>未訪問</p>
+          <p class="prototype-progress-note" data-yumeguri-row-copy>
+            未訪問
+          </p>
         </article>
       </section>
 
@@ -112,28 +99,23 @@ const pageDescription =
       >
         <h2 id="city-progress-title">地域別</h2>
         <div class="prototype-city-progress-list">
-          {
-            cityCounts.map(({ city, count }) => (
-              <article
-                class="prototype-progress-card"
-                data-yumeguri-progress-row={city}
-              >
-                <div class="prototype-progress-card-head">
-                  <div>
-                    <h3 data-yumeguri-row-title>
-                      {city.replace(/市$/, "")} 0/{count}
-                    </h3>
-                  </div>
+          {cityCounts.map(({ city, count }) => (
+            <article class="prototype-progress-card" data-yumeguri-progress-row={city}>
+              <div class="prototype-progress-card-head">
+                <div>
+                  <h3 data-yumeguri-row-title>
+                    {city.replace(/市$/, '')} 0/{count}
+                  </h3>
                 </div>
-                <div class="prototype-progress-meter" aria-hidden="true">
-                  <span data-yumeguri-row-bar />
-                </div>
-                <p class="prototype-progress-note" data-yumeguri-row-copy>
-                  未訪問
-                </p>
-              </article>
-            ))
-          }
+              </div>
+              <div class="prototype-progress-meter" aria-hidden="true">
+                <span data-yumeguri-row-bar />
+              </div>
+              <p class="prototype-progress-note" data-yumeguri-row-copy>
+                未訪問
+              </p>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -154,14 +136,10 @@ const pageDescription =
       </section>
     </article>
 
-    <PlaceSheet
-      variant="my"
-      ariaLabel="保存した施設の詳細"
-      gripLabel="施設詳細を閉じる"
-    />
+    <PlaceSheet variant="my" ariaLabel="保存した施設の詳細" gripLabel="施設詳細を閉じる" />
   </main>
   <script>
-    import "../../scripts/my-page";
+    import '../../scripts/my-page';
   </script>
 </BaseLayout>
 
@@ -239,8 +217,8 @@ const pageDescription =
     block-size: 1.15rem;
     color: var(--prototype-brand);
     background: currentColor;
-    -webkit-mask: url("/onsen.svg") center / contain no-repeat;
-    mask: url("/onsen.svg") center / contain no-repeat;
+    -webkit-mask: url('/onsen.svg') center / contain no-repeat;
+    mask: url('/onsen.svg') center / contain no-repeat;
   }
 
   .prototype-menu {
@@ -287,7 +265,7 @@ const pageDescription =
     border-radius: 0.62rem;
   }
 
-  .prototype-menu nav a[aria-current="page"],
+  .prototype-menu nav a[aria-current='page'],
   .prototype-menu nav a:hover {
     color: var(--prototype-brand-dark);
     background: var(--prototype-tag-surface);
@@ -304,11 +282,11 @@ const pageDescription =
   }
 
   .prototype-icon--menu {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/menu.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/menu.svg');
   }
 
   .prototype-icon--badge {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/badge-check.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/badge-check.svg');
   }
 
   :global(.prototype-icon) {
@@ -322,47 +300,47 @@ const pageDescription =
   }
 
   :global(.prototype-icon--menu) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/menu.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/menu.svg');
   }
 
   :global(.prototype-icon--badge) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/badge-check.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/badge-check.svg');
   }
 
   :global(.prototype-icon--close) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/x.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/x.svg');
   }
 
   :global(.prototype-icon--chevron) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/chevron-right.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/chevron-right.svg');
   }
 
   :global(.prototype-icon--check) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/circle-check.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/circle-check.svg');
   }
 
   :global(.prototype-icon--bookmark) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/bookmark.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/bookmark.svg');
   }
 
   :global(.prototype-icon--trash) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/trash-2.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/trash-2.svg');
   }
 
   :global(.prototype-icon--map-pin) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/map-pin.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/map-pin.svg');
   }
 
   :global(.prototype-icon--map) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/map.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/map.svg');
   }
 
   :global(.prototype-icon--bus) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/bus-front.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/bus-front.svg');
   }
 
   :global(.prototype-icon--external) {
-    --prototype-icon-url: url("https://unpkg.com/lucide-static@0.468.0/icons/external-link.svg");
+    --prototype-icon-url: url('https://unpkg.com/lucide-static@0.468.0/icons/external-link.svg');
   }
 
   .prototype-section,
@@ -751,13 +729,13 @@ const pageDescription =
     white-space: nowrap;
   }
 
-  :global(.prototype-memory-action--visited[aria-pressed="true"]) {
+  :global(.prototype-memory-action--visited[aria-pressed='true']) {
     color: #22604a;
     background: #e9f5ef;
     border-color: rgb(34 96 74 / 28%);
   }
 
-  :global(.prototype-memory-action--interested[aria-pressed="true"]) {
+  :global(.prototype-memory-action--interested[aria-pressed='true']) {
     color: #76470a;
     background: #fff3d8;
     border-color: rgb(166 104 18 / 30%);
@@ -792,9 +770,8 @@ const pageDescription =
     display: block;
     block-size: 0.25rem;
     pointer-events: none;
-    content: "";
-    background: var(--prototype-dot-divider) left center / 0.48rem 0.25rem
-      repeat-x;
+    content: '';
+    background: var(--prototype-dot-divider) left center / 0.48rem 0.25rem repeat-x;
   }
 
   :global(.prototype-place-detail-label) {

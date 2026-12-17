@@ -13,8 +13,8 @@ export const bindPlaceSheetGrip = ({
 }: BindPlaceSheetGripOptions) => {
   let suppressGripClick = false;
 
-  gripButton?.addEventListener("pointerdown", (event) => {
-    if (!sheet?.classList.contains("is-open")) return;
+  gripButton?.addEventListener('pointerdown', (event) => {
+    if (!sheet?.classList.contains('is-open')) return;
 
     const pointerId = event.pointerId;
     const sheetHeight = sheet.getBoundingClientRect().height;
@@ -27,17 +27,17 @@ export const bindPlaceSheetGrip = ({
     let didDrag = false;
     let didDismiss = false;
 
-    sheet.classList.add("is-dragging");
+    sheet.classList.add('is-dragging');
     gripButton.setPointerCapture(pointerId);
 
     const stopDrag = () => {
-      sheet.classList.remove("is-dragging");
+      sheet.classList.remove('is-dragging');
       if (gripButton.hasPointerCapture(pointerId)) {
         gripButton.releasePointerCapture(pointerId);
       }
-      window.removeEventListener("pointermove", handleMove);
-      window.removeEventListener("pointerup", handleEnd);
-      window.removeEventListener("pointercancel", handleCancel);
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleEnd);
+      window.removeEventListener('pointercancel', handleCancel);
     };
 
     const handleMove = (moveEvent: PointerEvent) => {
@@ -74,27 +74,27 @@ export const bindPlaceSheetGrip = ({
         return;
       }
 
-      sheet.style.transform = "";
+      sheet.style.transform = '';
     };
 
     const handleCancel = () => {
       suppressGripClick = didDrag;
       stopDrag();
-      sheet.style.transform = "";
+      sheet.style.transform = '';
     };
 
-    window.addEventListener("pointermove", handleMove);
-    window.addEventListener("pointerup", handleEnd);
-    window.addEventListener("pointercancel", handleCancel);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleEnd);
+    window.addEventListener('pointercancel', handleCancel);
   });
 
-  gripButton?.addEventListener("click", () => {
+  gripButton?.addEventListener('click', () => {
     if (suppressGripClick) {
       suppressGripClick = false;
       return;
     }
 
-    if (sheet?.classList.contains("is-open")) {
+    if (sheet?.classList.contains('is-open')) {
       closeSheet();
       return;
     }

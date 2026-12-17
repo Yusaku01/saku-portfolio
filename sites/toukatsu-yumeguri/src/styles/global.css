@@ -16,14 +16,8 @@
   --radius-pill: 999px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   font-family:
-    var(--font-sans),
-    "Zen Kaku Gothic New",
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    "Noto Sans JP",
-    sans-serif;
+    var(--font-sans), 'Zen Kaku Gothic New', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', 'Noto Sans JP', sans-serif;
 }
 
 * {
@@ -171,7 +165,7 @@ button {
   text-decoration: none;
 }
 
-.nav-menu a[aria-current="page"] {
+.nav-menu a[aria-current='page'] {
   color: var(--color-brand);
 }
 
@@ -199,8 +193,7 @@ button {
   scale: 1;
   translate: 0 0;
   transition-duration: 0.3s;
-  transition-property:
-    background-color, border-color, box-shadow, scale, translate;
+  transition-property: background-color, border-color, box-shadow, scale, translate;
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -380,10 +373,8 @@ button {
   z-index: 3000;
   inset: 0;
   display: grid;
-  padding: max(1.2rem, env(safe-area-inset-top))
-    max(1.2rem, env(safe-area-inset-right))
-    max(1.2rem, env(safe-area-inset-bottom))
-    max(1.2rem, env(safe-area-inset-left));
+  padding: max(1.2rem, env(safe-area-inset-top)) max(1.2rem, env(safe-area-inset-right))
+    max(1.2rem, env(safe-area-inset-bottom)) max(1.2rem, env(safe-area-inset-left));
   place-items: center;
   pointer-events: none;
   background: rgb(46 24 14 / 0%);
@@ -429,15 +420,13 @@ button {
   -webkit-mask-image:
     radial-gradient(circle at 22% 19%, transparent 0 3%, #000 3.4%),
     radial-gradient(circle at 70% 31%, transparent 0 2.8%, #000 3.2%),
-    radial-gradient(circle at 42% 80%, transparent 0 3.2%, #000 3.5%),
-    linear-gradient(#000, #000);
+    radial-gradient(circle at 42% 80%, transparent 0 3.2%, #000 3.5%), linear-gradient(#000, #000);
   -webkit-mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-image:
     radial-gradient(circle at 22% 19%, transparent 0 3%, #000 3.4%),
     radial-gradient(circle at 70% 31%, transparent 0 2.8%, #000 3.2%),
-    radial-gradient(circle at 42% 80%, transparent 0 3.2%, #000 3.5%),
-    linear-gradient(#000, #000);
+    radial-gradient(circle at 42% 80%, transparent 0 3.2%, #000 3.5%), linear-gradient(#000, #000);
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
 }
@@ -497,8 +486,7 @@ button {
 }
 
 .prototype-stamp-mark--overlay.is-pressing {
-  animation: prototype-stamp-press-overlay 1320ms var(--prototype-stamp-ease)
-    both;
+  animation: prototype-stamp-press-overlay 1320ms var(--prototype-stamp-ease) both;
 }
 
 .prototype-stamp-press-overlay.is-review .prototype-stamp-mark--overlay {

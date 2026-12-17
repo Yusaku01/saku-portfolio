@@ -28,7 +28,7 @@ Astro・MDX・TypeScript で構築された個人ブログ / ポートフォリ�
 - Markdown / MDX の変換を変更する場合は `src/lib/markdown/`、`src/lib/remark/`、`src/lib/rehype/` の既存ルールに合わせる。
 - Cloudflare adapter と `output: 'server'` を使用する。ページごとの事前生成は `prerender` を確認する。問い合わせは `src/pages/[...locale]/contact/index.astro` の `prerender = false` を保ち、`src/lib/contact/` の Turnstile 検証・D1 保存・Email 通知の境界を維持する。
 - コードと設定ファイルにコメントを書かない。コメントに頼ると設計やコードの改善を妥協しやすいため、意図は命名・型・関数分割・テストで表す。例外は第三者コードのライセンス表記（`/*! ... */`）だけとする。
-- 整形・lint は `.oxfmtrc.json`（oxfmt）と `.oxlintrc.json`（oxlint）に従う。Git hooks は mise が入れる hk（`../../hk.pkl`）で実行する。コンポーネントは `PascalCase`、関数は `camelCase`、環境変数は `SCREAMING_SNAKE_CASE`。`any` は避け、未使用変数は `_` プレフィックスを使う。
+- 整形・lint は `../../.oxfmtrc.json`（oxfmt）と `../../.oxlintrc.json`（oxlint）に従う。Git hooks は mise が入れる hk（`../../hk.pkl`）で実行する。コンポーネントは `PascalCase`、関数は `camelCase`、環境変数は `SCREAMING_SNAKE_CASE`。`any` は避け、未使用変数は `_` プレフィックスを使う。
 - シークレットはコミットしない。環境変数は `.env` と `cloudflare.config.ts` の `env` で管理し（一覧は `README.md`）、クライアントに公開する値にだけ `PUBLIC_` プレフィックスを付ける。
 
 ## 検証

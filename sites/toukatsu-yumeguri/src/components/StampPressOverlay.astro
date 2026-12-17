@@ -1,5 +1,5 @@
 ---
-import StampMark from "./StampMark.astro";
+import StampMark from './StampMark.astro';
 ---
 
 <div
@@ -16,14 +16,8 @@ import StampMark from "./StampMark.astro";
     <StampMark spaId="stamp-press-overlay" position="overlay" hidden={false} />
   </div>
 </div>
-<p
-  class="visually-hidden"
-  data-yumeguri-stamp-live
-  aria-live="polite"
-  aria-atomic="true"
->
-</p>
+<p class="visually-hidden" data-yumeguri-stamp-live aria-live="polite" aria-atomic="true"></p>
 
 <script>
-  import "../scripts/stamp-press-overlay";
+  import '../scripts/stamp-press-overlay';
 </script>

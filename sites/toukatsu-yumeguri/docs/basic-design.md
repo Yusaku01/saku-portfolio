@@ -86,7 +86,7 @@
 - Astro Content Collection + JSON
 - Cloudflare Workers Static Assets
 - Vitest
-- Prettier / ESLint
+- Oxfmt / Oxlint（Astro のテンプレート検査とページ配置の規約は ESLint）
 
 コアロジックは小さくテストする。特に、距離計算、市区町村の並び順、施設一覧の並び替えはVitestで確認する。
 

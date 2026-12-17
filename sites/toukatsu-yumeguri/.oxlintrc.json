@@ -1,0 +1,9 @@
+{
+  "extends": ["../../.oxlintrc.json"],
+  "rules": {
+    "no-useless-assignment": "error",
+    "no-unused-expressions": "error",
+    "typescript/no-non-null-asserted-optional-chain": "error",
+    "no-unused-vars": ["error", { "args": "after-used", "caughtErrors": "all" }]
+  }
+}
