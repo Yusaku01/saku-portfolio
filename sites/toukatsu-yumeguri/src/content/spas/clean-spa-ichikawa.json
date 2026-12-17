@@ -1,0 +1,18 @@
+{
+  "id": "clean-spa-ichikawa",
+  "name": "健康市川温泉 クリーンスパ市川",
+  "city": "市川市",
+  "area": "上妙典",
+  "address": "千葉県市川市上妙典1554",
+  "officialUrl": "https://cleanspa.jp/spa.html",
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%81%A5%E5%BA%B7%E5%B8%82%E5%B7%9D%E6%B8%A9%E6%B3%89%20%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B9%E3%83%91%E5%B8%82%E5%B7%9D%20%E5%8D%83%E8%91%89%E7%9C%8C%E5%B8%82%E5%B7%9D%E5%B8%82%E4%B8%8A%E5%A6%99%E5%85%B81554",
+  "lat": 35.686286,
+  "lng": 139.943661,
+  "tags": ["露天風呂", "サウナ"],
+  "tagGroups": {
+    "bath": ["露天風呂"],
+    "sauna": ["サウナ"]
+  },
+  "notes": "市川市上妙典の温浴施設。露天の掛け流し風呂や五右衛門風呂、室内風呂、サウナを備える。",
+  "lastCheckedAt": "2026-12-17"
+}
